@@ -7,6 +7,9 @@ import javax.swing.*;
 import javax.swing.text.JTextComponent;
 
 import UI.gameUI;
+import UI.room.GhestRoom;
+import UI.room.RoomUI;
+import UI.start.*;
 
 import java.io.*;
 import java.io.BufferedOutputStream;
@@ -26,8 +29,6 @@ import java.net.UnknownHostException;
 //2271103 박성민
 public class Client {
 	private JFrame frame;
-	private JTextField t_input;
-	private JTextArea t_display;
 	private JButton b_connect;
 	private JButton b_disconnect;
 	private JButton b_send;
@@ -38,12 +39,8 @@ public class Client {
 	private ObjectOutputStream out;
 	private ObjectInputStream in;
 	private Thread receiveThread;
-	private JTextField t_userID;
-	private JTextField t_address;
-	private JTextField t_port;
-	private JTextField t_id, t_pt, t_ad;
 	private gameUI ui;
-	private ChessInf data;
+	private String id, code;
 	
 	
 	public Client(String serverAddress, int serverPort) {
@@ -51,142 +48,34 @@ public class Client {
 		this.serverPort = serverPort;
 		
 		frame = new JFrame("기본 화면");
-		buildGUI();
+		frame.add(new UI.start.StartUI(this));
 		frame.setSize(700,600);
 		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		frame.setVisible(true);
 		
 		
 	}
-	private void buildGUI() {
-		frame.add(creatDisplayPanel(),BorderLayout.CENTER);
-		JPanel P_input = new JPanel(new BorderLayout());
-		P_input.add(creatInputPanel(),BorderLayout.NORTH);
-		P_input.add(creatInfoPanel(),BorderLayout.CENTER);
-		P_input.add(creatControlPanel(),BorderLayout.SOUTH);
-		frame.add(P_input,BorderLayout.SOUTH);
+	public void setFrame(JPanel panel) {
+		frame.getContentPane().removeAll();
+		frame.add(panel);
+		frame.revalidate();
+		frame.repaint();
 	}
-	private JPanel creatDisplayPanel() {
-		t_display = new JTextArea();
-		t_display.setEditable(false);
-		JPanel P_Display = new JPanel(new BorderLayout());
-		P_Display.add(t_display);
-		return P_Display;
+	public JFrame getFrame() {
+		return frame;
 	}
-	private JPanel creatInputPanel() {
-		t_input = new JTextField("");
-		b_send = new JButton("보내기");
-		b_send.setEnabled(false);
-		String text = t_input.getText();
-		if (text == null) {
-			b_send.setEnabled(false);
-		}
-		else {
-			b_send.setEnabled(true);
-		}
-		b_send.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent es) {
-				//sendMessage();
-				//receiveMessage();
-			}
-		});
-		t_input.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent es) {
-				//sendMessage();
-				//receiveMessage();
-			}
-		});
-		JPanel P_InputPanel = new JPanel(new BorderLayout());
-		P_InputPanel.add(t_input,BorderLayout.CENTER);
-		P_InputPanel.add(b_send,BorderLayout.EAST);
-		return P_InputPanel;
+	public gameUI getGameUI() {
+		return ui;
 	}
-	//private JTextField t_address;
-	//private JTextField t_port;
-	//private JTextField t_text;
-	private JPanel creatInfoPanel() {
-		InetAddress local;
-		t_userID = new JTextField("");
-		/*try {
-			local = InetAddress.getLocalHost();
-			String addr = local.getHostAddress();
-			String[] part = addr.split("\\.");
-			t_userID.setText("guest" + part[3]);
-		} catch (UnknownHostException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}*/
-		String addr = serverAddress;
-		String[] part = addr.split("\\.");
-		t_userID.setText("guest" + part[3]);
-		t_id = new JTextField("닉네임:");
-		t_id.setEditable(false);
-		t_ad = new JTextField("서버주소:");
-		t_ad.setEditable(false);
-		t_pt = new JTextField("포트번호:");
-		t_pt.setEditable(false);
-		t_address = new JTextField(serverAddress);
-		t_port = new JTextField(serverPort + "");
-		JPanel InfoPanel = new JPanel(new GridLayout(1,0));
-		InfoPanel.add(t_id);
-		InfoPanel.add(t_userID);
-		InfoPanel.add(t_ad);
-		InfoPanel.add(t_address);
-		InfoPanel.add(t_pt);
-		InfoPanel.add(t_port);
-		//serverAddress = t_address.getText();
-		//serverPort = Integer.parseInt(t_port.getText());
-		return InfoPanel;
+	public void setCode(String code) {
+		this.code = code;
 	}
-	private JPanel creatControlPanel() {
-		b_connect = new JButton("접속하기");
-		b_connect.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				b_connect.setEnabled(false);
-				b_disconnect.setEnabled(true);
-				b_exit.setEnabled(false);
-				b_send.setEnabled(true);
-				connectToServer();
-				ui = new gameUI(Client.this);
-				frame.getContentPane().removeAll();
-				frame.add(ui);
-				frame.revalidate();
-				frame.repaint();
-			}
-		});
-		b_disconnect = new JButton("접속끊기");
-		b_disconnect.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				b_disconnect.setEnabled(false);
-				b_connect.setEnabled(true);
-				b_exit.setEnabled(true);
-				b_send.setEnabled(false);
-				disconnect();
-			}
-		});
-		b_exit = new JButton("종료하기");
-		b_exit.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				System.exit(0);
-			}
-			
-		});
-		b_disconnect.setEnabled(false);
-		JPanel ControlPanel = new JPanel(new GridLayout(0,3));
-		ControlPanel.add(b_connect);
-		ControlPanel.add(b_disconnect);
-		ControlPanel.add(b_exit);
-		
-		return ControlPanel;
-	}
-	private void connectToServer() {
+	public void connectToServer() {
 		try {
+			ui = new gameUI(Client.this);
+			setFrame(new RoomUI(Client.this));
 			socket = new Socket(serverAddress, serverPort);
-			out = new ObjectOutputStream(new DataOutputStream(socket.getOutputStream()));
-			//
-			//sendUserID();
-			
-			
+			out = new ObjectOutputStream(new DataOutputStream(socket.getOutputStream()));				
 			receiveThread = new Thread(new Runnable() {
 
 				@Override
@@ -204,19 +93,7 @@ public class Client {
 			System.exit(0);
 		}
 	}
-	/*private void sendUserID() {
-		
-		try {
-			String id = t_userID.getText();
-			ChessInf chessInf = new ChessInf();
-			chessInf.setId(id);
-			out.writeObject(chessInf);
-			out.flush();
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
-	}*/
-	private void disconnect() {
+	public void disconnect() {
 		try {
 			receiveThread = null;
 			socket.close();
@@ -229,7 +106,6 @@ public class Client {
 	public void sendMessage(ChessInf data) {
 		try {
 			ChessInf chessInf = data;
-			//System.out.println(chessInf.getFrom() + " "+ chessInf.getTo().getCol());
 			out.writeObject(chessInf);
 			out.flush();
 		} catch (IOException e){
@@ -243,14 +119,14 @@ public class Client {
 	
 	private void receiveMessage() {
 		try {
+			ChessInf data;
 			in = new ObjectInputStream(socket.getInputStream());
 			ChessInf chessInf;
 			while ((chessInf = (ChessInf) in.readObject()) != null) {
+				System.out.println(chessInf.getFrom() + " "+ chessInf.getTo().getCol());
 				data = chessInf;
 				ui.getGame().handleRemoteMove(data);
 				ui.refresh();
-				chessInf = null;
-				//System.out.println(ui.getData().getFrom() + " "+ ui.getData().getTo());
 			}
 
 		} catch (IOException e){
@@ -258,7 +134,6 @@ public class Client {
 		}catch (ClassNotFoundException e) {
 		    System.out.println("클래스 찾기 오류> ." + e.getMessage());
 		}
-
 	}
 
 	public static void main(String[] args) {
@@ -266,4 +141,4 @@ public class Client {
 		int serverPort = 54321;
 		Client a = new Client(serverAddress, serverPort);
 	}
-}//서버주소, 포트 get함수 만들기 정보 보내면 리시브할때 refresh하기 서버 send, recieve 오브젝트로 고치기 보내지나 확인하기
+}

@@ -34,7 +34,7 @@ public class Server {
 	private ServerSocket serverSocket;
 	private Thread acceptThread = null;
 	private Vector<ClientHandler> users = new Vector<>();
-	private ObjectInputStream in;
+	
 	
 	public Server(int port) {
 		this.port = port;
@@ -58,53 +58,19 @@ public class Server {
 		P_Display.add(t_display);
 		return P_Display;
 	}
-	/*private JPanel creatInputPanel() {
-		t_input = new JTextField("");
-		b_send = new JButton("보내기");
-		b_send.setEnabled(false);
-		String text = t_input.getText();
-		if (text == null) {
-			b_send.setEnabled(false);
-		}
-		else {
-			b_send.setEnabled(true);
-		}
-		b_send.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent es) {
-				sendMessage();
-				//receiveMessage();
-			}
-		});
-		t_input.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent es) {
-				sendMessage();
-				//receiveMessage();
-			}
-		});
-		JPanel P_InputPanel = new JPanel(new BorderLayout());
-		P_InputPanel.add(t_input,BorderLayout.CENTER);
-		P_InputPanel.add(b_send,BorderLayout.EAST);
-		return P_InputPanel;
-	}*/
 	private JPanel creatControlPanel() {
 		b_connect = new JButton("서버 시작");
 		b_connect.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				//startServer();
-				//t_input.setEnabled(true);
-				//b_send.setEnabled(true);
 				b_disconnect.setEnabled(true);
 				b_connect.setEnabled(false);
 				b_exit.setEnabled(false);
-				//connectToServer();
 				acceptThread = new Thread(new Runnable() {
 
 					@Override
 					public void run() {
-						// TODO Auto-generated method stub
 						startServer();
 					}
-					
 				});
 				acceptThread.start();
 			}
@@ -115,7 +81,6 @@ public class Server {
 				b_disconnect.setEnabled(false);
 				b_connect.setEnabled(true);
 				b_exit.setEnabled(true);
-				//b_send.setEnabled(false);
 				disconnect();
 			}
 		});
@@ -184,6 +149,7 @@ public class Server {
 		private Socket clientSocket;
 		private String uid;
 		private ObjectOutputStream out;
+		private ObjectInputStream in;
 		//private ChessInf chessInf;
 		
 		public ClientHandler(Socket clientSocket) {
@@ -231,7 +197,9 @@ public class Server {
 				in = new ObjectInputStream(cs.getInputStream());
 				ChessInf chessInf;
 				while ((chessInf = (ChessInf) in.readObject()) != null) {
+					
 					broadcasting(chessInf);
+					System.out.println(chessInf.getFrom() + " "+ chessInf.getTo().getCol());
 				}
 
 			} catch (IOException e){
@@ -275,6 +243,7 @@ public class Server {
 		}
 		private void broadcasting(ChessInf data) {
 			for(int i=0;i<users.size();i++) {
+				printDisplay("(" + data.from.getRow() + ", " + data.from.getCol()+") -> ("+ data.to.getRow() + ", " + data.to.getCol()+")");
 				users.get(i).sendMessage(data);
 			}
 		}

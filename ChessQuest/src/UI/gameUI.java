@@ -8,7 +8,6 @@ import ServerClient.Client;
 import game.*;
 
 public class gameUI extends JPanel{
-	private JFrame frame;
 	private ChessGame game;
 	private ChessPanel chessPanel;
 	private StatusPanel statusPanel;
@@ -55,12 +54,4 @@ public class gameUI extends JPanel{
 		return client;
 	}
 
-	public static void main(String[] args) {
-		//gameUI a = new gameUI();
-		/*JFrame frame = new JFrame("ChessGUI");
-		frame.add(new gameUI());
-		frame.setSize(700, 600);
-		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		frame.setVisible(true);*/
-	}
 }

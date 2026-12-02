@@ -10,17 +10,19 @@ public class ChessInf implements Serializable{
 	Position from;
 	Position to;
 	String id;
-	
+	String code;
+	//String id, String code, Position from, Position to
 	public ChessInf(Position from, Position to) {
+		//this.id = id;
+		//this.code=code;
 		this.from = from;
 		this.to = to;
-		//this.id = id;
 	}
-	public void setPiece(Piece piece) {
-		this.piece = piece;
+	public String getId() {
+		return id;
 	}
-	public Piece getpiece() {
-		return piece;
+	public String getCode() {
+		return code;
 	}
 	public Position getFrom() {
 		return from;
@@ -28,7 +30,5 @@ public class ChessInf implements Serializable{
 	public Position getTo() {
 		return to;
 	}
-	public String getId() {
-		return id;
-	}
+	
 }

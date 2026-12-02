@@ -13,8 +13,9 @@ public class ChessSquare extends JButton {
 		this.col = col;
 		setFocusPainted(false);
 		setMargin(new Insets(0,0,0,0));
-		setBorderPainted(false);
+		setBorderPainted(true);
 		setOpaque(true);
+		setFont(new Font(null, Font.PLAIN, 30));
 	}
 	public int getRow() {
 		return row;
