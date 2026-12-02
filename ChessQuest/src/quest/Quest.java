@@ -1,8 +1,12 @@
 package quest;
 
+import model.Color;
+import model.piece.Piece;
+
 public abstract class Quest {
 	protected String title;
 	protected String description;
+	protected Color color;
 	
 	protected int target;
 	protected int progress;
@@ -18,7 +22,7 @@ public abstract class Quest {
 	 * 퀘스트 종류
 	 */
 	
-	public abstract void update();
+	public abstract void update(Piece piece);
 	
 	public boolean isCompleted() {
 		return target <= progress;
@@ -38,5 +42,9 @@ public abstract class Quest {
 	
 	public int getProgress() {
 		return progress;
+	}
+	
+	public Color getColor() {
+		return color;
 	}
 }
