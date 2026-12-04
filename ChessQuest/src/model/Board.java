@@ -79,7 +79,7 @@ public class Board {
 			King king = (King)piece;
 			
 			if(!king.getMoving()) {
-				move.setFisrtMove(true);
+				move.setFirstMove(true);
 				king.setMoving(true);
 			}
 		}
@@ -88,7 +88,7 @@ public class Board {
 			Rook rook = (Rook)piece;
 			
 			if(!rook.getMoving()) {
-				move.setFisrtMove(true);
+				move.setFirstMove(true);
 				rook.setMoving(true);
 			}
 		}

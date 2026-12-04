@@ -82,7 +82,7 @@ public class Move {
 		return isFirstMove;
 	}
 	
-	public void setFisrtMove(boolean state) {
+	public void setFirstMove(boolean state) {
 		isFirstMove = state;
 	}
 }
