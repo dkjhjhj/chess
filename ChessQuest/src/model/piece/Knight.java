@@ -9,7 +9,7 @@ import model.Position;
 import rule.RuleManager;
 
 public class Knight extends Piece{
-	private int [][] directions = {
+	private static final int[][] directions = {
 			{1, 2},
 			{1, -2},
 			{-1, 2},

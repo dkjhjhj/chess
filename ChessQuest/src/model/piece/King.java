@@ -14,7 +14,7 @@ public class King extends Piece{
 	
 	private boolean isMove = false;
 	
-	int[][] directions = {
+	private static final int[][] directions = {
 			{-1, 1},	// 우측 대각선 상단
 			{1, 1},		// 우측 대각선 하단
 			{-1, -1},	// 좌측 대각선 상단
@@ -47,7 +47,7 @@ public class King extends Piece{
 			Position move = new Position(nextRow, nextCol);
 			
 			if(board.hasPiece(move)
-					&& board.getPiece(move).color == color) {
+					&& board.getPiece(move).getColor() == color) {
 				continue;
 			}
 			
