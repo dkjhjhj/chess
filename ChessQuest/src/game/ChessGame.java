@@ -114,6 +114,7 @@ public class ChessGame {
 
 	/**
 	 * 보드판 전체를 반환한다.
+	 * 
 	 * @return 기물들의 8x8 배열
 	 */
 	public Piece[][] getBoard() {
