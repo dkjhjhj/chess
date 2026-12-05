@@ -17,16 +17,7 @@ public class QuestManager {
 	}
 	
 	public void updateQuests(QuestEvent event, Color color) {
-		switch(color) {
-		case Color.WHITE:
-			updateQuestList(whiteQuests, event);
-			break;
-		case Color.BLACK:
-			updateQuestList(blackQuests, event);
-			break;
-		default:		// TODO: 예외처리 필요
-			return;
-		}
+		updateQuestList(getQuests(color), event);
 	}
 	
 	private void updateQuestList(List<Quest> quests, QuestEvent event) {
@@ -36,18 +27,10 @@ public class QuestManager {
 	}
 	
 	private void addQuest(Quest quest, Color color) {
-		switch(color) {
-		case Color.WHITE:
-			whiteQuests.add(quest);
-			break;
-		case Color.BLACK:
-			blackQuests.add(quest);
-			break;
-		default:		// TODO: 예외처리 필요
-			return;
-		}
+		getQuests(color).add(quest);
 	}
 	
+	// TODO: 얕은 복사 구현
 	public List<Quest> getQuests(Color color) {
 		switch(color) {
 		case Color.WHITE:
