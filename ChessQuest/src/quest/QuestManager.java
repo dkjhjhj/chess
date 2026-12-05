@@ -3,6 +3,7 @@ package quest;
 import java.util.ArrayList;
 import java.util.List;
 
+import model.Color;
 import model.Move;
 
 public class QuestManager {
@@ -19,19 +20,43 @@ public class QuestManager {
 	 * 프로모션 퀘스트
 	 */
 	
-	private List<Quest> quests = new ArrayList<>();
+	private List<Quest> blackQuests = new ArrayList<>();
+	private List<Quest> whiteQuests = new ArrayList<>();
 	
-	private QuestEvent move2Event(Move move) {
-		QuestEvent event;
+//	private QuestEvent move2Event(Move move) {
+//		QuestEvent event;
+//		
+//		//ChessGame으로부터 move를 받아옴!
+//		
+//		
+//		return event;
+//	}
+	
+	public void generateQuest(Color color) {
+		QuestGenerator generator = new QuestGenerator();
 		
-		return event;
+		Quest quest = generator.generatorQuest(color);
+		addQuest(quest, color);
 	}
 	
-	public void addQuest(Quest quest) {
-		quests.add(quest);
+	private void addQuest(Quest quest, Color color) {
+		switch(color) {
+		case Color.WHITE:
+			whiteQuests.add(quest);
+			break;
+		case Color.BLACK:
+			blackQuests.add(quest);
+			break;
+		default:		// 예외처리 필요
+			return;
+		}
 	}
 	
-	public List<Quest> getQuests() {
-		return quests;
+	public List<Quest> getWhiteQuests() {
+		return whiteQuests;
+	}
+	
+	public List<Quest> getBlackQuests() {
+		return blackQuests;
 	}
 }

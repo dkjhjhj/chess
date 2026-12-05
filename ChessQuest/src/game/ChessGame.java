@@ -15,6 +15,8 @@ import model.piece.Piece;
 import model.piece.PieceType;
 import model.piece.Queen;
 import model.piece.Rook;
+import quest.Quest;
+import quest.QuestManager;
 import rule.RuleManager;
 
 public class ChessGame {
@@ -22,15 +24,20 @@ public class ChessGame {
 	public static final int BOARD_HEIGHT = 8;
 	
 	private Board board;
+	private QuestManager questManager;
+	
 	private Color currentTurn = Color.WHITE;
 	private boolean gameOver = false;
-	private Position pendingPromotion;
 	
+	private Position pendingPromotion;	
 	private Position selectPosition;
 	
 	public ChessGame() {
 		board = new Board();
+		questManager = new QuestManager();
+		
 		initializeBoard();
+		initializeQuest();
 	}
 	
 	private void initializeBoard() {
@@ -49,7 +56,13 @@ public class ChessGame {
 			board.setPiece(whitePieces[i].getPosition(), whitePieces[i]);
 			board.setPiece(blackPieces[i].getPosition(), blackPieces[i]);
 		}
-		
+	}
+	
+	private void initializeQuest() {
+		for(int i = 0; i < 3; i++) {
+			questManager.generateQuest(Color.WHITE);
+			questManager.generateQuest(Color.BLACK);
+		}
 	}
 	
 	private Piece[] createBackRow(Color color, int row) {
@@ -237,5 +250,13 @@ public class ChessGame {
 	public void undoTurn() {
 		if(!undoMove()) return;
 		if(!undoMove()) return;
+	}
+	
+	public List<Quest> getWhiteQuests() {
+		return questManager.getWhiteQuests();
+	}
+	
+	public List<Quest> getBlackQuests() {
+		return questManager.getBlackQuests();
 	}
 }
