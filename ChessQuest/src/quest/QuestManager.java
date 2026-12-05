@@ -3,6 +3,8 @@ package quest;
 import java.util.ArrayList;
 import java.util.List;
 
+import model.Move;
+
 public class QuestManager {
 	
 	/**
@@ -18,6 +20,12 @@ public class QuestManager {
 	 */
 	
 	private List<Quest> quests = new ArrayList<>();
+	
+	private QuestEvent move2Event(Move move) {
+		QuestEvent event;
+		
+		return event;
+	}
 	
 	public void addQuest(Quest quest) {
 		quests.add(quest);

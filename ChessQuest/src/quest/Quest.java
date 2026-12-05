@@ -11,11 +11,12 @@ public abstract class Quest {
 	protected int target;
 	protected int progress;
 	
-	public Quest(String title, String description, int target) {
+	public Quest(String title, String description, int target, Color color) {
 		this.title = title;
 		this.description = description;
 		this.target = target;
 		this.progress = 0;
+		this.color = color;
 	}
 	
 	/**

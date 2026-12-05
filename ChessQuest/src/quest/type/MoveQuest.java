@@ -7,13 +7,11 @@ import quest.QuestEvent;
 
 public class MoveQuest extends Quest{
 	private Class<? extends Piece> pieceType;
-	private Color color;
 	
-	public MoveQuest(String title, String description, int target, 
+	public MoveQuest(String title, String description, int target, Color color,
 			Class<? extends Piece> pieceType) {
-		super(title, description, target);
+		super(title, description, target, color);
 		this.pieceType = pieceType;
-		this.color = color;
 	}
 	
 	public void update(QuestEvent event) {
