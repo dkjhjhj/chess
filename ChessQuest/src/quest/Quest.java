@@ -22,7 +22,7 @@ public abstract class Quest {
 	 * 퀘스트 종류
 	 */
 	
-	public abstract void update(Piece piece);
+	public abstract void update(QuestEvent event);
 	
 	public boolean isCompleted() {
 		return target <= progress;
