@@ -7,8 +7,8 @@ import model.piece.King;
 import model.piece.Piece;
 
 public class RuleManager {
-	public static boolean isKingInCheck(Board board, Piece King) {
-		return isPositionAttacked(board, King.getPosition(), King.getColor());
+	public static boolean isKingInCheck(Board board, Piece king) {
+		return isPositionAttacked(board, king.getPosition(), king.getColor());
 	}
 	 
 	public static boolean isPositionAttacked(Board board, Position target, Color color) {		
