@@ -113,5 +113,4 @@ public class Castling {
 		
 		return !rook.getMoving() && rook.getColor() == color;		
 	}
-	
 }
