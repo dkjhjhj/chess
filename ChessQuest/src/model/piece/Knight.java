@@ -6,10 +6,9 @@ import java.util.List;
 import model.Board;
 import model.Color;
 import model.Position;
-import rule.RuleManager;
 
 public class Knight extends Piece{
-	private int [][] directions = {
+	private final int[][] directions = {
 			{1, 2},
 			{1, -2},
 			{-1, 2},

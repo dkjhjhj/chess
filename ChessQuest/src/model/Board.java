@@ -19,12 +19,6 @@ public class Board {
 	private EnPassant enPassant = new EnPassant();
 	private Promotion promotion = new Promotion();
 	
-	/**
-	 * 1. 룩과 킹 실제 이동시 setMoving 함수 불러야함
-	 * 2. 캐슬링 따로 만들어야함
-	 * 3. 캐슬링 undo 따로 만들어야함
-	 */
-	
 	public Board() {
 		board = new Piece[ChessGame.BOARD_HEIGHT][ChessGame.BOARD_WIDTH];
 	}
@@ -56,8 +50,9 @@ public class Board {
 	}
 	
 	public void removePiece(Position position) {
-        board[position.getRow()][position.getCol()] = null;
-    }
+		board[position.getRow()][position.getCol()] = null;
+	}
+	
 	public void movePiece(Position from, Position to) {
 		Piece piece = getPiece(from);
 		
@@ -74,8 +69,6 @@ public class Board {
 			}
 		}
 		
-		
-		
 		Piece capturedPiece = enPassant.getCapturedPiece(this, piece, to);
 		
 		removePiece(from);
@@ -86,7 +79,7 @@ public class Board {
 			King king = (King)piece;
 			
 			if(!king.getMoving()) {
-				move.setFisrtMove(true);
+				move.setFirstMove(true);
 				king.setMoving(true);
 			}
 		}
@@ -95,7 +88,7 @@ public class Board {
 			Rook rook = (Rook)piece;
 			
 			if(!rook.getMoving()) {
-				move.setFisrtMove(true);
+				move.setFirstMove(true);
 				rook.setMoving(true);
 			}
 		}
@@ -197,9 +190,9 @@ public class Board {
 		setPiece(rookFrom, rook);
 		
 		king.setMoving(false);
-	    rook.setMoving(false);
-	    
-	    enPassant.undo(move);
+		rook.setMoving(false);
+		
+		enPassant.undo(move);
 	}
 	
 	public void promote(Position position, PieceType pieceType) {
@@ -208,6 +201,10 @@ public class Board {
 	
 	public int canCastling(Piece piece) {
 		return castling.getAvailableDirections(this, piece);
+	}
+	
+	public Move getMove() {
+		return moveHistory.peek();
 	}
 	
 	public Piece getEnPassantPawn() {
@@ -229,7 +226,7 @@ public class Board {
 	}
 	
 	public boolean isInside(int row, int col) {
-	    return row >= 0 && row < ChessGame.BOARD_HEIGHT
-	        && col >= 0 && col < ChessGame.BOARD_WIDTH;
+		return row >= 0 && row < ChessGame.BOARD_HEIGHT
+				&& col >= 0 && col < ChessGame.BOARD_WIDTH;
 	}
 }

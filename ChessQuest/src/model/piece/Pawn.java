@@ -6,7 +6,6 @@ import java.util.List;
 import model.Board;
 import model.Color;
 import model.Position;
-import rule.RuleManager;
 
 public class Pawn extends Piece {	
 	public Pawn(Color color, Position position) {
@@ -36,8 +35,9 @@ public class Pawn extends Piece {
 						&& board.isInside(doubleRow, col)) {
 					Position doubleMove = new Position(doubleRow, col);
 					
-					if(!board.hasPiece(doubleMove))
-					positions.add(doubleMove);
+					if(!board.hasPiece(doubleMove)) {
+						positions.add(doubleMove);
+					}
 				}
 			}
 		}

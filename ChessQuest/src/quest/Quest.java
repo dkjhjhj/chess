@@ -11,18 +11,15 @@ public abstract class Quest {
 	protected int target;
 	protected int progress;
 	
-	public Quest(String title, String description, int target) {
+	public Quest(String title, String description, int target, Color color) {
 		this.title = title;
 		this.description = description;
 		this.target = target;
 		this.progress = 0;
+		this.color = color;
 	}
 	
-	/**
-	 * 퀘스트 종류
-	 */
-	
-	public abstract void update(Piece piece);
+	public abstract void update(QuestEvent event);
 	
 	public boolean isCompleted() {
 		return target <= progress;

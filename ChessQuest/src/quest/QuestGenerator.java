@@ -13,17 +13,29 @@ import model.piece.Rook;
 import quest.type.MoveQuest;
 
 public class QuestGenerator {
-	public MoveQuest generatorMoveQuest() {
+	private Class<? extends Piece>[] pieces = new Class[] {
+			Pawn.class,
+			Knight.class,
+			Bishop.class,
+			Rook.class,
+			Queen.class,
+			King.class
+	};
+	
+	public Quest generatorQuest(Color color) {
 		Random random = new Random();
 		
-		Class<? extends Piece>[] pieces = new Class[] {
-				Pawn.class,
-				Knight.class,
-				Bishop.class,
-				Rook.class,
-				Queen.class,
-				King.class
-		};
+		int type = random.nextInt(1);
+		switch(type) {
+		case 0:
+			return generatorMoveQuest(color);
+		default:
+			return null;
+		}
+	}
+	
+	private MoveQuest generatorMoveQuest(Color color) {
+		Random random = new Random();
 		
 		Class<? extends Piece> pieceType = pieces[random.nextInt(pieces.length)];
 		
@@ -33,7 +45,6 @@ public class QuestGenerator {
 		return new MoveQuest(
 				String.format("%s의 행진", pieceName),
 				String.format("%s을(를) %d회 이동시키세요.", pieceName, target),
-				target,
-				pieceType);
+				target, color, pieceType);
 	}
 }

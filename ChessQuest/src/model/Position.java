@@ -26,8 +26,13 @@ public class Position implements Serializable{
 	
 	@Override
 	public boolean equals(Object obj) {
-		if(this == obj) return true;
-		if(!(obj instanceof Position)) return false;
+		if(this == obj) {
+			return true;
+		}
+		
+		if(!(obj instanceof Position)) {
+			return false;
+		}
 		
 		Position other = (Position) obj;
 		return row == other.getRow()

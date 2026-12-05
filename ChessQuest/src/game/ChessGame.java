@@ -6,6 +6,7 @@ import java.util.List;
 import ServerClient.ChessInf;
 import model.Board;
 import model.Color;
+import model.Move;
 import model.Position;
 import model.piece.Bishop;
 import model.piece.King;
@@ -15,6 +16,9 @@ import model.piece.Piece;
 import model.piece.PieceType;
 import model.piece.Queen;
 import model.piece.Rook;
+import quest.Quest;
+import quest.QuestEvent;
+import quest.QuestManager;
 import rule.RuleManager;
 
 public class ChessGame {
@@ -22,15 +26,20 @@ public class ChessGame {
 	public static final int BOARD_HEIGHT = 8;
 	
 	private Board board;
+	private QuestManager questManager;
+	
 	private Color currentTurn = Color.WHITE;
 	private boolean gameOver = false;
-	private Position pendingPromotion;
 	
+	private Position pendingPromotion;	
 	private Position selectPosition;
 	
 	public ChessGame() {
 		board = new Board();
+		questManager = new QuestManager();
+		
 		initializeBoard();
+		initializeQuest();
 	}
 	
 	private void initializeBoard() {
@@ -49,7 +58,13 @@ public class ChessGame {
 			board.setPiece(whitePieces[i].getPosition(), whitePieces[i]);
 			board.setPiece(blackPieces[i].getPosition(), blackPieces[i]);
 		}
-		
+	}
+	
+	private void initializeQuest() {
+		for(int i = 0; i < 3; i++) {
+			questManager.generateQuest(Color.WHITE);
+			questManager.generateQuest(Color.BLACK);
+		}
 	}
 	
 	private Piece[] createBackRow(Color color, int row) {
@@ -108,12 +123,22 @@ public class ChessGame {
 		}
 	}
 	
+	private QuestEvent toQuestEvent(Move move) {
+		Piece piece = getPiece(move.getTo());
+		
+		QuestEvent event = new QuestEvent(piece);
+		
+		return event;
+	}
+	
+	
 	public Color getCurrentTurn() {
 		return currentTurn;
 	}
 
 	/**
 	 * 보드판 전체를 반환한다.
+	 * 
 	 * @return 기물들의 8x8 배열
 	 */
 	public Piece[][] getBoard() {
@@ -193,10 +218,14 @@ public class ChessGame {
 	 */
 	private void movePiece(Position from, Position to) {
 		board.movePiece(from, to);
-			if(isPromotion(to)) {
-				pendingPromotion = to;
-				return;
-			}
+		if(isPromotion(to)) {
+			pendingPromotion = to;
+			return;
+		}
+		
+		Move move = board.getMove();
+		QuestEvent event = toQuestEvent(move);
+		questManager.updateQuests(event, currentTurn);
 		
 		finishTurn();
 	}
@@ -236,5 +265,9 @@ public class ChessGame {
 	public void undoTurn() {
 		if(!undoMove()) return;
 		if(!undoMove()) return;
+	}
+	
+	public List<Quest> getQuests(Color color) {
+		return questManager.getQuests(color);
 	}
 }
