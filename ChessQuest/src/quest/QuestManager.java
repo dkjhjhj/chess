@@ -48,11 +48,14 @@ public class QuestManager {
 		}
 	}
 	
-	public List<Quest> getWhiteQuests() {
-		return whiteQuests;
-	}
-	
-	public List<Quest> getBlackQuests() {
-		return blackQuests;
+	public List<Quest> getQuests(Color color) {
+		switch(color) {
+		case Color.WHITE:
+			return whiteQuests;
+		case Color.BLACK:
+			return blackQuests;
+		default:		// TODO: 예외처리 필요
+			return null;
+		}
 	}
 }

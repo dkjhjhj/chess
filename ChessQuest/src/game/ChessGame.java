@@ -263,11 +263,7 @@ public class ChessGame {
 		if(!undoMove()) return;
 	}
 	
-	public List<Quest> getWhiteQuests() {
-		return questManager.getWhiteQuests();
-	}
-	
-	public List<Quest> getBlackQuests() {
-		return questManager.getBlackQuests();
+	public List<Quest> getQuests(Color color) {
+		return questManager.getQuests(color);
 	}
 }
