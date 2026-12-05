@@ -218,10 +218,14 @@ public class ChessGame {
 	 */
 	private void movePiece(Position from, Position to) {
 		board.movePiece(from, to);
-			if(isPromotion(to)) {
-				pendingPromotion = to;
-				return;
-			}
+		if(isPromotion(to)) {
+			pendingPromotion = to;
+			return;
+		}
+		
+		Move move = board.getMove();
+		QuestEvent event = toQuestEvent(move);
+		questManager.updateQuests(event, currentTurn);
 		
 		finishTurn();
 	}

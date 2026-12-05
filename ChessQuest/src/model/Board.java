@@ -203,6 +203,10 @@ public class Board {
 		return castling.getAvailableDirections(this, piece);
 	}
 	
+	public Move getMove() {
+		return moveHistory.peek();
+	}
+	
 	public Piece getEnPassantPawn() {
 		return enPassant.getEnPassantPawn();
 	}
