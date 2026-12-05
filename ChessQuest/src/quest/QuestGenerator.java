@@ -23,7 +23,19 @@ public class QuestGenerator {
 			King.class
 	};
 	
-	public MoveQuest generatorMoveQuest() {
+	public Quest generatorQuest() {
+		Random random = new Random();
+		
+		int type = random.nextInt(1);
+		switch(type) {
+		case 0:
+			return generatorMoveQuest();
+		default:
+			return null;
+		}
+	}
+	
+	private MoveQuest generatorMoveQuest() {
 		Random random = new Random();
 		
 		Class<? extends Piece> pieceType = pieces[random.nextInt(pieces.length)];
@@ -37,7 +49,7 @@ public class QuestGenerator {
 				target, pieceType);
 	}
 	
-	public CaptureQuest generatorCaptureQuest() {
+	private CaptureQuest generatorCaptureQuest() {
 		Random random = new Random();
 		
 		Class<? extends Piece> pieceType = pieces[random.nextInt(pieces.length)];
