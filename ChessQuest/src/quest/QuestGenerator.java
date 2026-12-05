@@ -10,6 +10,7 @@ import model.piece.Pawn;
 import model.piece.Piece;
 import model.piece.Queen;
 import model.piece.Rook;
+import quest.type.CapturedQuest;
 import quest.type.MoveQuest;
 
 public class QuestGenerator {
@@ -25,11 +26,13 @@ public class QuestGenerator {
 	public Quest generatorQuest(Color color) {
 		Random random = new Random();
 		
-		int type = random.nextInt(1);
+		int type = random.nextInt(2);
 		switch(type) {
 		case 0:
 			return generatorMoveQuest(color);
-		default:
+		case 1:
+			return generatorCapturedQuest(color);
+		default:	// TODO: 예외처리 필요
 			return null;
 		}
 	}
@@ -45,6 +48,20 @@ public class QuestGenerator {
 		return new MoveQuest(
 				String.format("%s의 행진", pieceName),
 				String.format("%s을(를) %d회 이동시키세요.", pieceName, target),
+				target, color, pieceType);
+	}
+	
+	private CapturedQuest generatorCapturedQuest(Color color) {
+		Random random = new Random();
+		
+		Class<? extends Piece> pieceType = pieces[random.nextInt(pieces.length)];
+		
+		int target = random.nextInt(3) + 1;
+		String pieceName = pieceType.getSimpleName();
+		
+		return new CapturedQuest(
+				String.format("%s의 사냥", pieceName),
+				String.format("%s(으)로 기물을 %d개 사냥하세요.", pieceName, target),
 				target, color, pieceType);
 	}
 }
