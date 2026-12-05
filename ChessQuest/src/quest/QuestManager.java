@@ -17,10 +17,8 @@ public class QuestManager {
 	}
 	
 	public void updateQuests(QuestEvent event, Color color) {
-		updateQuestList(getQuests(color), event);
-	}
-	
-	private void updateQuestList(List<Quest> quests, QuestEvent event) {
+		List<Quest> quests = getQuests(color);
+		
 		for(Quest quest : quests) {
 			quest.update(event);
 		}
@@ -30,7 +28,6 @@ public class QuestManager {
 		getQuests(color).add(quest);
 	}
 	
-	// TODO: 얕은 복사 구현
 	public List<Quest> getQuests(Color color) {
 		switch(color) {
 		case Color.WHITE:
@@ -41,4 +38,6 @@ public class QuestManager {
 			return null;
 		}
 	}
+	
+	// TODO: 얕은 복사 구현
 }
