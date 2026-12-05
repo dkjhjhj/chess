@@ -267,6 +267,12 @@ public class ChessGame {
 		if(!undoMove()) return;
 	}
 	
+	/**
+	 * 색상에 맞는 퀘스트들을 반환한다.
+	 * 
+	 * @param color 퀘스트를 불러올 색
+	 * @return 퀘스트 리스트
+	 */
 	public List<Quest> getQuests(Color color) {
 		return questManager.getQuests(color);
 	}
