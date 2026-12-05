@@ -53,6 +53,8 @@ public class QuestManager {
 		getQuests(color).add(quest);
 	}
 	
+	// TODO: 퀘스트 UNDO 기능도 필요
+	
 	public List<Quest> getQuests(Color color) {
 		switch(color) {
 		case Color.WHITE:
