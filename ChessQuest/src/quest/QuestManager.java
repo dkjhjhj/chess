@@ -6,13 +6,22 @@ import java.util.List;
 import model.Color;
 
 public class QuestManager {
+	private QuestGenerator generator;
+	
 	private List<Quest> blackQuests = new ArrayList<>();
 	private List<Quest> whiteQuests = new ArrayList<>();
 	
+	public QuestManager() {
+		generator = new QuestGenerator();
+	}
+	
 	public void generateQuest(Color color) {
-		QuestGenerator generator = new QuestGenerator();
+		Quest quest;
 		
-		Quest quest = generator.generatorQuest(color);
+		do {
+			quest = generator.generatorQuest(color);
+		} while(isDuplicate(quest, color));
+		
 		addQuest(quest, color);
 	}
 	
@@ -22,6 +31,22 @@ public class QuestManager {
 		for(Quest quest : quests) {
 			quest.update(event);
 		}
+	}
+	
+	private boolean isDuplicate(Quest newQuest, Color color) {
+		for(Quest quest : getQuests(color)) {
+			if(quest.getClass() != newQuest.getClass()) {
+				continue;
+			}
+			
+			if(newQuest.getPieceType() != quest.getPieceType()) {
+				continue;
+			}
+			
+			return true;
+		}
+		
+		return false;
 	}
 	
 	private void addQuest(Quest quest, Color color) {
