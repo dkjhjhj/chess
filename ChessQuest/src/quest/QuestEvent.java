@@ -6,6 +6,10 @@ public class QuestEvent {
 	private Piece piece;
 	private Piece capturedPiece;	// CapturedQuest에 사용
 	
+	public QuestEvent(Piece piece) {
+		this.piece = piece;
+	}
+	
 	public Piece getPiece() {
 		return piece;
 	}

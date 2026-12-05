@@ -6,6 +6,7 @@ import java.util.List;
 import ServerClient.ChessInf;
 import model.Board;
 import model.Color;
+import model.Move;
 import model.Position;
 import model.piece.Bishop;
 import model.piece.King;
@@ -16,6 +17,7 @@ import model.piece.PieceType;
 import model.piece.Queen;
 import model.piece.Rook;
 import quest.Quest;
+import quest.QuestEvent;
 import quest.QuestManager;
 import rule.RuleManager;
 
@@ -120,6 +122,15 @@ public class ChessGame {
 				return false;
 		}
 	}
+	
+	private QuestEvent toQuestEvent(Move move) {
+		Piece piece = getPiece(move.getTo());
+		
+		QuestEvent event = new QuestEvent(piece);
+		
+		return event;
+	}
+	
 	
 	public Color getCurrentTurn() {
 		return currentTurn;

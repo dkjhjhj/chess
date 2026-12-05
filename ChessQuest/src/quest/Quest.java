@@ -19,10 +19,6 @@ public abstract class Quest {
 		this.color = color;
 	}
 	
-	/**
-	 * 퀘스트 종류
-	 */
-	
 	public abstract void update(QuestEvent event);
 	
 	public boolean isCompleted() {

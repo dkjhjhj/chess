@@ -8,11 +8,15 @@ public class Move {
 	private Position to;
 	private Piece capturedPiece;
 	
+	// 프로모션 관련
 	private Piece originalPiece;
 	private PieceType promotionType;
-	private Piece previousEnPassant;
-	private int castlingDirection;
 	
+	// 앙파상용
+	private Piece previousEnPassant;
+	
+	// 캐슬링 관련
+	private int castlingDirection;
 	private Piece castlingRook;
 	private boolean isFirstMove;
 	
