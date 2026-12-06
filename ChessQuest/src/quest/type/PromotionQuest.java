@@ -17,5 +17,7 @@ public class PromotionQuest extends Quest{
 //		
 //		return piece.getClass() == pieceType
 //				&& event.getCapturedPiece() != null;
+		
+		return true;
 	}
 }

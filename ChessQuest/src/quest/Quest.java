@@ -64,6 +64,7 @@ public abstract class Quest {
 		return pieceType;
 	}
 	
+	// 테스트용 함수 지울 예정
 	@Override
 	public String toString() {
 	    return String.format(
