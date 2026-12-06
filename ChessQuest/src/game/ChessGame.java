@@ -127,6 +127,8 @@ public class ChessGame {
 		Piece piece = getPiece(move.getTo());
 		
 		QuestEvent event = new QuestEvent(piece);
+		event.setCapturedPiece(move.getCapturedPiece());
+		event.setPromotionType(move.getPromotionType());
 		
 		return event;
 	}

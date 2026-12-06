@@ -10,8 +10,9 @@ import model.piece.Pawn;
 import model.piece.Piece;
 import model.piece.Queen;
 import model.piece.Rook;
-import quest.type.CapturedQuest;
-import quest.type.MoveQuest;
+import quest.type.Move.CapturedQuest;
+import quest.type.Move.MoveQuest;
+import quest.type.Special.PromotionQuest;
 
 public class QuestGenerator {
 	private Class<? extends Piece>[] pieces = new Class[] {
@@ -26,12 +27,14 @@ public class QuestGenerator {
 	public Quest generatorQuest(Color color) {
 		Random random = new Random();
 		
-		int type = random.nextInt(2);
+		int type = random.nextInt(3);
 		switch(type) {
 		case 0:
 			return generatorMoveQuest(color);
 		case 1:
 			return generatorCapturedQuest(color);
+		case 2:
+			return generatorPromotionQuest(color);
 		default:	// TODO: 예외처리 필요
 			return null;
 		}
@@ -62,6 +65,20 @@ public class QuestGenerator {
 		return new CapturedQuest(
 				String.format("%s의 사냥", pieceName),
 				String.format("%s(으)로 기물을 %d개 사냥하세요.", pieceName, target),
+				target, color, pieceType);
+	}
+	
+	private PromotionQuest generatorPromotionQuest(Color color) {
+		Random random = new Random();
+		
+		Class<? extends Piece> pieceType = pieces[random.nextInt(pieces.length - 1) + 1];
+		
+		int target = 1;
+		String pieceName = pieceType.getSimpleName();
+		
+		return new PromotionQuest(
+				String.format("Pawn의 승진", pieceName),
+				String.format("Pawn을 %s(으)로 승진시키세요.", pieceName),
 				target, color, pieceType);
 	}
 }
