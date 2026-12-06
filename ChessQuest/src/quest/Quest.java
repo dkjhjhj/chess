@@ -12,6 +12,8 @@ public abstract class Quest {
 	protected int target;
 	protected int progress;
 	
+	protected int score;
+	
 	public Quest(String title, String description, int target, Color color,
 			Class<? extends Piece> pieceType) {
 		this.title = title;
@@ -54,6 +56,14 @@ public abstract class Quest {
 	
 	public int getProgress() {
 		return progress;
+	}
+	
+	public int getScore() {
+		return score;
+	}
+	
+	public void setScore(int score) {
+		this.score = score;
 	}
 	
 	public Color getColor() {
