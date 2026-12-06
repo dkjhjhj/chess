@@ -25,13 +25,13 @@ public abstract class Quest {
 	protected abstract boolean isTarget(QuestEvent event);
 	
 	public void update(QuestEvent event) {
-		if(isTarget(event)) {
+		if(!isCompleted() && isTarget(event)) {
 			progress++;
 		}
 	}
 	
 	public void undoUpdate(QuestEvent event) {
-		if(isTarget(event)) {
+		if(progress > 0 && isTarget(event)) {
 			progress--;
 		}
 	}
