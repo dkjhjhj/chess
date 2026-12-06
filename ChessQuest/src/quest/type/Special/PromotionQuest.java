@@ -7,9 +7,9 @@ import quest.Quest;
 import quest.QuestEvent;
 
 public class PromotionQuest extends Quest{
-	public PromotionQuest(String title, String description, int target, Color color,
+	public PromotionQuest(String title, String description, Color color,
 			Class<? extends Piece> pieceType) {
-		super(title, description, target, color, pieceType);
+		super(title, description, 1, color, pieceType);
 		this.score = 3;
 	}
 	

@@ -5,8 +5,10 @@ import model.piece.PieceType;
 
 public class QuestEvent {
 	private Piece piece;
-	private Piece capturedPiece;	// CapturedQuest에 사용
-	private PieceType promotionType;
+	private Piece capturedPiece;		// CapturedQuest에 사용
+	private PieceType promotionType;	// PromotionQuest에 사용
+	private int castlingDirection;		// CastlingQuest에 사용
+	
 	
 	public QuestEvent(Piece piece) {
 		this.piece = piece;
@@ -34,5 +36,13 @@ public class QuestEvent {
 	
 	public void setPromotionType(PieceType type) {
 		this.promotionType = type;
+	}
+
+	public int getCastlingDirection() {
+		return castlingDirection;
+	}
+
+	public void setCastlingDirection(int castlingDirection) {
+		this.castlingDirection = castlingDirection;
 	}
 }

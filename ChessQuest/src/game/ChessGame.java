@@ -129,6 +129,7 @@ public class ChessGame {
 		QuestEvent event = new QuestEvent(piece);
 		event.setCapturedPiece(move.getCapturedPiece());
 		event.setPromotionType(move.getPromotionType());
+		event.setCastlingDirection(move.getCastlingDirection());
 		
 		return event;
 	}

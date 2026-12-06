@@ -12,6 +12,7 @@ import model.piece.Queen;
 import model.piece.Rook;
 import quest.type.Move.CapturedQuest;
 import quest.type.Move.MoveQuest;
+import quest.type.Special.CastlingQuest;
 import quest.type.Special.PromotionQuest;
 
 public class QuestGenerator {
@@ -27,7 +28,7 @@ public class QuestGenerator {
 	public Quest generatorQuest(Color color) {
 		Random random = new Random();
 		
-		int type = random.nextInt(3);
+		int type = random.nextInt(4);
 		switch(type) {
 		case 0:
 			return generatorMoveQuest(color);
@@ -35,6 +36,8 @@ public class QuestGenerator {
 			return generatorCapturedQuest(color);
 		case 2:
 			return generatorPromotionQuest(color);
+		case 3:
+			return generatorCastlingQuest(color);
 		default:	// TODO: 예외처리 필요
 			return null;
 		}
@@ -73,12 +76,23 @@ public class QuestGenerator {
 		
 		Class<? extends Piece> pieceType = pieces[random.nextInt(pieces.length - 2) + 1];
 		
-		int target = 1;
 		String pieceName = pieceType.getSimpleName();
 		
 		return new PromotionQuest(
 				String.format("Pawn의 승진", pieceName),
 				String.format("Pawn을 %s(으)로 승진시키세요.", pieceName),
-				target, color, pieceType);
+				color, pieceType);
+	}
+	
+	private CastlingQuest generatorCastlingQuest(Color color) {
+		Random random = new Random();
+		
+		int castlingDirection = random.nextInt(2);
+		String directionName = castlingDirection == King.LEFT ? "King" : "Queen";
+		
+		return new CastlingQuest(
+				String.format("King의 캐슬링"),
+				String.format("King을 %s사이드 방향으로 승진시키세요.", directionName),
+				color, castlingDirection);
 	}
 }
