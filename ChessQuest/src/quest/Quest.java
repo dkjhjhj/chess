@@ -24,6 +24,8 @@ public abstract class Quest {
 	
 	public abstract void update(QuestEvent event);
 	
+	public abstract void undoUpdate(QuestEvent event);
+	
 	public boolean isCompleted() {
 		return target <= progress;
 	}

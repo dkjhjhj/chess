@@ -25,4 +25,19 @@ public class CapturedQuest extends Quest{
 		
 		progress++;
 	}
+	
+	@Override
+	public void undoUpdate(QuestEvent event) {
+		Piece piece = event.getPiece();
+		
+		if(piece.getClass() != pieceType) {
+			return;
+		}
+		
+		if(event.getCapturedPiece() == null) {
+			return;
+		}
+		
+		progress--;
+	}
 }

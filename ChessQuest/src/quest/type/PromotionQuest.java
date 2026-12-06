@@ -25,4 +25,9 @@ public class PromotionQuest extends Quest{
 		
 		progress++;
 	}
+	
+	@Override
+	public void undoUpdate(QuestEvent event) {
+		
+	}
 }

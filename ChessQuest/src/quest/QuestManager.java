@@ -2,6 +2,7 @@ package quest;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Stack;
 
 import model.Color;
 
@@ -10,6 +11,12 @@ public class QuestManager {
 	
 	private List<Quest> blackQuests = new ArrayList<>();
 	private List<Quest> whiteQuests = new ArrayList<>();
+	private Stack<QuestEvent> events = new Stack<>();
+	
+	private Color[] colors = {
+			Color.WHITE,
+			Color.BLACK
+	};
 	
 	public QuestManager() {
 		generator = new QuestGenerator();
@@ -30,6 +37,24 @@ public class QuestManager {
 		
 		for(Quest quest : quests) {
 			quest.update(event);
+		}
+		
+		events.add(event);
+	}
+	
+	public void undoUpdateQuests() {
+		if(events.empty()) { // TODO: 예외처리
+			return;
+		}
+		
+		QuestEvent event = events.pop();
+		
+		for(Color color : colors) {
+			List<Quest> quests = getQuests(color);
+			
+			for(Quest quest : quests) {
+				quest.undoUpdate(event);
+			}
 		}
 	}
 	
