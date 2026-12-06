@@ -28,15 +28,15 @@ public class ChessGame {
 	private Board board;
 	private QuestManager questManager;
 	
-	private Color currentTurn = Color.WHITE;
-	private boolean gameOver = false;
-	
 	private Position pendingPromotion;	
 	private Position selectPosition;
+	private Color currentTurn;
+	private boolean gameOver = false;
 	
 	public ChessGame() {
 		board = new Board();
 		questManager = new QuestManager();
+		currentTurn = Color.WHITE;
 		
 		initializeBoard();
 		initializeQuest();
@@ -60,13 +60,6 @@ public class ChessGame {
 		}
 	}
 	
-	private void initializeQuest() {
-		for(int i = 0; i < 3; i++) {
-			questManager.generateQuest(Color.WHITE);
-			questManager.generateQuest(Color.BLACK);
-		}
-	}
-	
 	private Piece[] createBackRow(Color color, int row) {
 		return new Piece[] {
 			new Rook(color, new Position(row, 0)),
@@ -80,6 +73,14 @@ public class ChessGame {
 		};
 	}
 
+	private void initializeQuest() {
+		for(int i = 0; i < 3; i++) {
+			questManager.generateQuest(Color.WHITE);
+			questManager.generateQuest(Color.BLACK);
+		}
+	}
+	
+	
 	private void changeTurn() {
 		currentTurn = (currentTurn == Color.WHITE) ? Color.BLACK : Color.WHITE;
 	}
