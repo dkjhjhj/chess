@@ -71,7 +71,7 @@ public class QuestGenerator {
 	private PromotionQuest generatorPromotionQuest(Color color) {
 		Random random = new Random();
 		
-		Class<? extends Piece> pieceType = pieces[random.nextInt(pieces.length - 1) + 1];
+		Class<? extends Piece> pieceType = pieces[random.nextInt(pieces.length - 2) + 1];
 		
 		int target = 1;
 		String pieceName = pieceType.getSimpleName();
