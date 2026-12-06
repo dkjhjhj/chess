@@ -12,22 +12,10 @@ public class PromotionQuest extends Quest{
 	}
 	
 	@Override
-	public void update(QuestEvent event) {
-		Piece piece = event.getPiece();
-		
-		if(piece.getClass() != pieceType) {
-			return;
-		}
-		
-		if(event.getCapturedPiece() == null) {
-			return;
-		}
-		
-		progress++;
-	}
-	
-	@Override
-	public void undoUpdate(QuestEvent event) {
-		
+	protected boolean isTarget(QuestEvent event) {
+//		Piece piece = event.getPiece();
+//		
+//		return piece.getClass() == pieceType
+//				&& event.getCapturedPiece() != null;
 	}
 }

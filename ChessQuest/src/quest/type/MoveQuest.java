@@ -12,22 +12,10 @@ public class MoveQuest extends Quest{
 	}
 	
 	@Override
-	public void update(QuestEvent event) {
+	protected boolean isTarget(QuestEvent event) {
 		Piece piece = event.getPiece();
 		
-		if(piece.getClass() == pieceType
-				&& this.color == piece.getColor()) {
-			progress++;
-		}
-	}
-	
-	@Override
-	public void undoUpdate(QuestEvent event) {
-		Piece piece = event.getPiece();
-		
-		if(piece.getClass() == pieceType
-				&& this.color == piece.getColor()) {
-			progress--;
-		}
+		return piece.getClass() == pieceType
+				&& this.color == piece.getColor();
 	}
 }

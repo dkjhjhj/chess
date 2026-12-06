@@ -22,9 +22,19 @@ public abstract class Quest {
 		this.pieceType = pieceType;
 	}
 	
-	public abstract void update(QuestEvent event);
+	protected abstract boolean isTarget(QuestEvent event);
 	
-	public abstract void undoUpdate(QuestEvent event);
+	public void update(QuestEvent event) {
+		if(isTarget(event)) {
+			progress++;
+		}
+	}
+	
+	public void undoUpdate(QuestEvent event) {
+		if(isTarget(event)) {
+			progress--;
+		}
+	}
 	
 	public boolean isCompleted() {
 		return target <= progress;
