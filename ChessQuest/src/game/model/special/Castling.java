@@ -1,4 +1,4 @@
-package game.rule.special;
+package game.model.special;
 
 import game.manager.GameManager;
 import game.manager.RuleManager;
