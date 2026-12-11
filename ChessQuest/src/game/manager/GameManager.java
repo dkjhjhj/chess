@@ -1,7 +1,9 @@
 package game.manager;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import ServerClient.ChessInf;
 import game.model.Board;
@@ -31,12 +33,17 @@ public class GameManager {
 	private Color currentTurn;
 	private boolean gameOver = false;
 	
+	private Map<Color , Integer> scores = new HashMap<>();
+	
 	public GameManager() {
 		questManager = new QuestManager(this);
 		drawManager = new DrawManager(this);
 		
 		board = new Board();
 		currentTurn = Color.WHITE;
+		
+		scores.put(Color.WHITE, 0);
+		scores.put(Color.BLACK, 0);
 		
 		initializeBoard();
 		initializeQuest();
@@ -125,6 +132,10 @@ public class GameManager {
 			default:
 				return false;
 		}
+	}
+	
+	private void updateScore(Color color, int score) {
+		scores.put(color, scores.get(color) + score);
 	}
 	
 	public Color getCurrentTurn() {
@@ -219,7 +230,16 @@ public class GameManager {
 		}
 		
 		Move move = board.getMove();
-		questManager.updateQuests(move, currentTurn);
+		
+		int score = 0;
+		if(move.getCapturedPiece() != null) {
+			score = move.getCapturedPiece().getScore();
+			updateScore(currentTurn, score);
+		}
+		
+		score = questManager.updateQuests(move, currentTurn);
+		updateScore(currentTurn, score);
+		
 		drawManager.checkDraw(move);
 		
 		finishTurn();
@@ -270,5 +290,9 @@ public class GameManager {
 	 */
 	public List<Quest> getQuests(Color color) {
 		return questManager.getQuests(color);
+	}
+	
+	public void name() {
+		
 	}
 }
