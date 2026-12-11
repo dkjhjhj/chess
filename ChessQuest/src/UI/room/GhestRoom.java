@@ -49,7 +49,7 @@ public class GhestRoom extends JPanel{
 		b_roomcraete.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				client.setFrame(client.getGameUI());
-				client.sendMessage(new ChessInf(null,null,null,data.getCode(),data.getRoomname()));
+				client.sendMessage(new ChessInf(null,null,null,data.getCode(),data.getRoomname(),null));
 			}
 		});
 		b_roomcraete.setPreferredSize(new Dimension(300, 70));

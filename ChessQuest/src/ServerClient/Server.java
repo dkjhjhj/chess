@@ -36,9 +36,7 @@ public class Server {
 	private ServerSocket serverSocket;
 	private Thread acceptThread = null;
 	private Vector<ClientHandler> users = new Vector<>();
-	private Vector<String> id = new Vector<>();
-	private Vector<String> code = new Vector<>();
-	private Vector<GhestRoom> ghestroom = new Vector<>();
+	private Vector<String> ids;
 	private Vector<ClientInf> clientinf = new Vector<>();
 	
 	public Server(int port) {
@@ -102,6 +100,8 @@ public class Server {
 		b_disconnect.setEnabled(false);
 		return ControlPanel;
 	}
+	
+	
 	private void startServer() {
 		Socket clientSocket = null;
 		try {
@@ -150,11 +150,10 @@ public class Server {
 	
 	public class ClientHandler extends Thread{
 		private Socket clientSocket;
-		//private String uid;
+		private String uid;
 		private ObjectOutputStream out;
 		private ObjectInputStream in;
 		//private ChessInf chessInf;
-		private String uid, ucode;
 		
 		public ClientHandler(Socket clientSocket) {
 			this.clientSocket = clientSocket;
@@ -167,6 +166,7 @@ public class Server {
 				in = new ObjectInputStream(cs.getInputStream());
 				ChessInf chessInf;
 				while ((chessInf = (ChessInf) in.readObject()) != null) {
+					ids = new Vector<>();
 					broadcasting(chessInf);
 				}
 
@@ -203,6 +203,7 @@ public class Server {
 		}
 		private void broadcasting(ChessInf data) {
 			String roomname=null;
+			uid=data.getId();
 			if(data.getFrom() != null) {
 				for(int i=0;i<users.size();i++) {
 					printDisplay("(" + data.getFrom().getRow() + ", " + data.getFrom().getCol()+") -> ("+ data.getTo().getRow() + ", " + data.getTo().getCol()+")");
@@ -217,7 +218,9 @@ public class Server {
 					roomname = clientinf.get(i).getRoomname();
 				}
 				if(clientinf.get(i).getCode().equals(data.getCode())) {
+					ids.add(clientinf.get(i).getUser().uid);
 					data.setRoomname(roomname);
+					data.setIds(ids);
 					users.get(i).sendMessage(data);
 				}
 			}

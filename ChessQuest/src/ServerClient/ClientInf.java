@@ -15,9 +15,6 @@ public class ClientInf {
 	public void setRoomname(String roomname) {
 		this.roomname = roomname;
 	}
-	public void setCode(String code) {
-		this.code = code;
-	}
 	public ClientHandler getUser() {
 		return user;
 	}
