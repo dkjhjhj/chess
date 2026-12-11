@@ -25,6 +25,7 @@ public class GameManager {
 	
 	private Board board;
 	private QuestManager questManager;
+	private DrawManager drawManager;
 	
 	private Position pendingPromotion;	
 	private Position selectPosition;
@@ -32,8 +33,10 @@ public class GameManager {
 	private boolean gameOver = false;
 	
 	public GameManager() {
-		board = new Board();
 		questManager = new QuestManager();
+		drawManager = new DrawManager(this);
+		
+		board = new Board();
 		currentTurn = Color.WHITE;
 		
 		initializeBoard();
@@ -230,6 +233,7 @@ public class GameManager {
 		Move move = board.getMove();
 		QuestEvent event = toQuestEvent(move);
 		questManager.updateQuests(event, currentTurn);
+		drawManager.checkDraw(move);
 		
 		finishTurn();
 	}
