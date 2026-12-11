@@ -5,23 +5,17 @@ import java.util.Arrays;
 import java.util.List;
 
 import game.manager.GameManager;
-import game.model.Move;
 import game.model.piece.Pawn;
 import game.model.piece.Piece;
 
 public class ThreefoldRepetition {
-	GameManager manager;
 	private List<Piece[][]> boardHistory = new ArrayList<>();
 	
-	public ThreefoldRepetition(GameManager manager) {
-		this.manager = manager;
-	}
-	
-	public boolean updateBoardHistory(Piece[][] board, Move move) {
-		Piece piece = manager.getPiece(move.getTo());
+	public boolean updateBoardHistory(Piece[][] board, DrawEvent event) {
+		Piece piece = event.getPiece();
 		
 		if(piece instanceof Pawn
-				|| move.getCapturedPiece() != null) {
+				|| event.isCapture()) {
 			boardHistory.clear();
 			return false;
 		}
