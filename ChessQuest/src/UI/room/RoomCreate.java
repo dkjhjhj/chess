@@ -65,7 +65,7 @@ public class RoomCreate extends JPanel{
 		b_roomcraete.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				ghestroom = new GhestRoom(client);
-				data = new ChessInf(null,null,t_user.getText(),t_code.getText(),t_roomname.getText());
+				data = new ChessInf(null,null,t_user.getText(),t_code.getText(),t_roomname.getText(),null);
 				client.sendMessage(data);
 				//client.setGhestRoom(ghestroom);
 				//client.setFrame(ghestroom);
