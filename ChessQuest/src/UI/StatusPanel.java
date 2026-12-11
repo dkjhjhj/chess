@@ -3,7 +3,7 @@ package UI;
 import java.awt.event.*;
 import javax.swing.*;
 
-import model.Color;
+import game.model.Color;
 
 public class StatusPanel extends JPanel {
 	private gameUI ui;

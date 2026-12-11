@@ -1,4 +1,4 @@
-package quest;
+package game.quest;
 
 import model.piece.Piece;
 import model.piece.PieceType;

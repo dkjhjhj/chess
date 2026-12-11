@@ -1,8 +1,8 @@
-package rule;
+package game.rule;
 
-import model.Board;
-import model.Color;
-import model.Position;
+import game.model.Board;
+import game.model.Color;
+import game.model.Position;
 import model.piece.King;
 import model.piece.Piece;
 

@@ -1,9 +1,9 @@
-package quest.type.Move;
+package game.quest.type.Move;
 
-import model.Color;
+import game.model.Color;
+import game.quest.Quest;
+import game.quest.QuestEvent;
 import model.piece.Piece;
-import quest.Quest;
-import quest.QuestEvent;
 
 public class MoveQuest extends Quest{
 	public MoveQuest(String title, String description, int target, Color color,

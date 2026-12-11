@@ -1,7 +1,7 @@
 package model.piece;
 
-import model.Color;
-import model.Position;
+import game.model.Color;
+import game.model.Position;
 
 public class Rook extends SlidingPiece {
 	private boolean isMove = false;

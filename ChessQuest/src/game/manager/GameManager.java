@@ -1,13 +1,17 @@
-package game;
+package game.manager;
 
 import java.util.ArrayList;
 import java.util.List;
 
 import ServerClient.ChessInf;
-import model.Board;
-import model.Color;
-import model.Move;
-import model.Position;
+import game.model.Board;
+import game.model.Color;
+import game.model.Move;
+import game.model.Position;
+import game.quest.Quest;
+import game.quest.QuestEvent;
+import game.quest.QuestManager;
+import game.rule.RuleManager;
 import model.piece.Bishop;
 import model.piece.King;
 import model.piece.Knight;
@@ -16,12 +20,8 @@ import model.piece.Piece;
 import model.piece.PieceType;
 import model.piece.Queen;
 import model.piece.Rook;
-import quest.Quest;
-import quest.QuestEvent;
-import quest.QuestManager;
-import rule.RuleManager;
 
-public class ChessGame {
+public class GameManager {
 	public static final int BOARD_WIDTH = 8;
 	public static final int BOARD_HEIGHT = 8;
 	
@@ -33,7 +33,7 @@ public class ChessGame {
 	private Color currentTurn;
 	private boolean gameOver = false;
 	
-	public ChessGame() {
+	public GameManager() {
 		board = new Board();
 		questManager = new QuestManager();
 		currentTurn = Color.WHITE;

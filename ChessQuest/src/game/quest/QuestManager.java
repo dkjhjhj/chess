@@ -1,10 +1,10 @@
-package quest;
+package game.quest;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Stack;
 
-import model.Color;
+import game.model.Color;
 
 public class QuestManager {
 	private QuestGenerator generator;

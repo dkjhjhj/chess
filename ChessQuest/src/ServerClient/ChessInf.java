@@ -3,7 +3,7 @@ package ServerClient;
 import java.io.Serializable;
 
 import UI.room.GhestRoom;
-import model.Position;
+import game.model.Position;
 import model.piece.Piece;
 
 public class ChessInf implements Serializable{
