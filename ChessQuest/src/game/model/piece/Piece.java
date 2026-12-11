@@ -41,6 +41,22 @@ public abstract class Piece {
 		return moves;
 	}
 	
+	@Override
+	public boolean equals(Object other) {
+		if(this == other) {
+			return true;
+		}
+		
+		if(other == null
+				|| getClass() != other.getClass()) {
+			return false;
+		}
+		
+		Piece piece = (Piece)other;
+		
+		return this.color == piece.color;
+	}
+	
 	public List<Position> getAttackPositions(Board board) {
 		return getRawPositions(board);
 	}
