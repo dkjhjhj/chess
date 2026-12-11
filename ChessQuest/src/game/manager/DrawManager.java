@@ -20,7 +20,7 @@ public class DrawManager {
 		Piece[][] board = manager.getBoard();
 		DrawEvent event = toDrawEvent(move);
 		
-		threefoldRepetition.updateBoardHistory(board, event);
+		threefoldRepetition.updateCondition(board, event);
 	}
 	
 	private DrawEvent toDrawEvent(Move move) {

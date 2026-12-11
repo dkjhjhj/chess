@@ -11,7 +11,7 @@ import game.model.piece.Piece;
 public class ThreefoldRepetition {
 	private List<Piece[][]> boardHistory = new ArrayList<>();
 	
-	public boolean updateBoardHistory(Piece[][] board, DrawEvent event) {
+	public boolean updateCondition(Piece[][] board, DrawEvent event) {
 		Piece piece = event.getPiece();
 		
 		if(piece instanceof Pawn

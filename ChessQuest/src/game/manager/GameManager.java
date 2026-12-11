@@ -28,6 +28,7 @@ public class GameManager {
 	
 	private Position pendingPromotion;	
 	private Position selectPosition;
+	
 	private Color currentTurn;
 	private boolean gameOver = false;
 	
