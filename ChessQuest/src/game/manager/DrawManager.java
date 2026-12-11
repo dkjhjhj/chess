@@ -1,6 +1,7 @@
 package game.manager;
 
 import game.draw.DrawEvent;
+import game.draw.FiftyMoveRule;
 import game.draw.ThreefoldRepetition;
 import game.model.Move;
 import game.model.piece.Piece;
@@ -9,11 +10,13 @@ public class DrawManager {
 	GameManager manager;
 	
 	ThreefoldRepetition threefoldRepetition;
+	FiftyMoveRule fiftyMoveRule;
 	
 	public DrawManager(GameManager manager) {
 		this.manager = manager;
 		
 		threefoldRepetition = new ThreefoldRepetition();
+		fiftyMoveRule = new FiftyMoveRule();
 	}
 	
 	public void checkDraw(Move move) {
@@ -21,6 +24,7 @@ public class DrawManager {
 		DrawEvent event = toDrawEvent(move);
 		
 		threefoldRepetition.updateCondition(board, event);
+		fiftyMoveRule.updateCondition(event);
 	}
 	
 	private DrawEvent toDrawEvent(Move move) {
