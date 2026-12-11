@@ -112,9 +112,9 @@ public class Client {
 			in = new ObjectInputStream(socket.getInputStream());
 			ChessInf data;
 			while ((data = (ChessInf) in.readObject()) != null) {
-				setFrame(ghestroom);
-				ghestroom.setData(data);
-				if(data.getFrom() == null) {
+				if(data.getFrom() == null||data.getTo() == null) {
+					setFrame(ghestroom);
+					ghestroom.setData(data);
 					if(count == 0) {
 						for(int i=0;i<data.getIds().size();i++) {
 							ghestroom.printDisplay(data.getIds().get(i));

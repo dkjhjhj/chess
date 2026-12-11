@@ -5,19 +5,27 @@ import javax.swing.*;
 import ServerClient.Client;
 
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
-public class Promotion{
+public class PromotionUI{
 	private JFrame frame;
 	private Client client;
-	private JCheckBox b_Queen, b_Rook, b_Bishop, b_Knight;
+	private JRadioButton b_Queen, b_Rook, b_Bishop, b_Knight;
 	private JButton b_result;
-	public Promotion() {
+	private ButtonGroup group;
+	public PromotionUI() {
 		//this.client = client;
 		buildGUI();
 	}
 
 	public void buildGUI() {
 		b_result = new JButton("확인");
+		b_result.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				
+			}
+		});
 		frame = new JFrame("프로모션");
 		frame.setLayout(new BorderLayout());
 		frame.setSize(700,300);
@@ -28,10 +36,15 @@ public class Promotion{
 	}
 	public JPanel selectPiece() {
 		JPanel selectPiece = new JPanel(new GridLayout(1,4));
-		b_Queen = new JCheckBox("퀸");
-		b_Rook = new JCheckBox("룩");
-		b_Bishop = new JCheckBox("비숍");
-		b_Knight = new JCheckBox("나이트");
+		group = new ButtonGroup();
+		b_Queen = new JRadioButton("퀸");
+		b_Rook = new JRadioButton("룩");
+		b_Bishop = new JRadioButton("비숍");
+		b_Knight = new JRadioButton("나이트");
+		group.add(b_Queen);
+		group.add(b_Rook);
+		group.add(b_Bishop);
+		group.add(b_Knight);
 		selectPiece.add(b_Queen);
 		selectPiece.add(b_Rook);
 		selectPiece.add(b_Bishop);
@@ -39,6 +52,6 @@ public class Promotion{
 		return selectPiece;
 	}
 	public static void main(String[] args) {
-		Promotion a = new Promotion();
+		PromotionUI a = new PromotionUI();
 	}
 }
