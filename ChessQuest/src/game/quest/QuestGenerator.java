@@ -1,5 +1,6 @@
 package game.quest;
 
+import java.util.List;
 import java.util.Random;
 
 import game.model.Color;
@@ -15,15 +16,16 @@ import game.quest.type.Move.MoveQuest;
 import game.quest.type.Special.CastlingQuest;
 import game.quest.type.Special.PromotionQuest;
 
+// pieces 변수는 AI의 도움을 받았습니다.
 public class QuestGenerator {
-	private Class<? extends Piece>[] pieces = new Class[] {
+	private List<Class<? extends Piece>> pieces = List.of(
 			Pawn.class,
 			Knight.class,
 			Bishop.class,
 			Rook.class,
 			Queen.class,
 			King.class
-	};
+	);
 	
 	public Quest generatorQuest(Color color) {
 		Random random = new Random();
@@ -46,7 +48,7 @@ public class QuestGenerator {
 	private MoveQuest generatorMoveQuest(Color color) {
 		Random random = new Random();
 		
-		Class<? extends Piece> pieceType = pieces[random.nextInt(pieces.length)];
+		Class<? extends Piece> pieceType = pieces.get(random.nextInt(pieces.size()));
 		
 		int target = random.nextInt(8) + 3;
 		String pieceName = pieceType.getSimpleName();
@@ -60,7 +62,7 @@ public class QuestGenerator {
 	private CapturedQuest generatorCapturedQuest(Color color) {
 		Random random = new Random();
 		
-		Class<? extends Piece> pieceType = pieces[random.nextInt(pieces.length)];
+		Class<? extends Piece> pieceType = pieces.get(random.nextInt(pieces.size()));
 		
 		int target = random.nextInt(3) + 1;
 		String pieceName = pieceType.getSimpleName();
@@ -74,7 +76,7 @@ public class QuestGenerator {
 	private PromotionQuest generatorPromotionQuest(Color color) {
 		Random random = new Random();
 		
-		Class<? extends Piece> pieceType = pieces[random.nextInt(pieces.length - 2) + 1];
+		Class<? extends Piece> pieceType = pieces.get(random.nextInt(pieces.size() - 2) + 1);
 		
 		String pieceName = pieceType.getSimpleName();
 		
