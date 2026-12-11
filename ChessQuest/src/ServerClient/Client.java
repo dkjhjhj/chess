@@ -30,10 +30,6 @@ import java.util.ArrayList;
 //2271103 박성민
 public class Client {
 	private JFrame frame;
-	private JButton b_connect;
-	private JButton b_disconnect;
-	private JButton b_send;
-	private JButton b_exit;
 	private String serverAddress;
 	private int serverPort;
 	private Socket socket;
@@ -41,7 +37,7 @@ public class Client {
 	private ObjectInputStream in;
 	private Thread receiveThread;
 	private gameUI ui;
-	private GhestRoom ghestroom = null;
+	private GhestRoom ghestroom = new GhestRoom(this);
 	private String id, code;
 	
 	
@@ -67,9 +63,6 @@ public class Client {
 	}
 	public gameUI getGameUI() {
 		return ui;
-	}
-	public GhestRoom getGhestRoom() {
-		return ghestroom;
 	}
 	public String getid() {
 		return id;
@@ -110,10 +103,9 @@ public class Client {
 	public void sendMessage(ChessInf data) {
 		try {
 			ChessInf chessInf = data;
-			if(id==null) {
+			if(data.getId()!=null) {
 				id=data.getId();
 				code=data.getCode();
-				//ghestroom=data.getGhestRoom();
 			}
 			out.writeObject(chessInf);
 			out.flush();
@@ -130,19 +122,19 @@ public class Client {
 			in = new ObjectInputStream(socket.getInputStream());
 			ChessInf data;
 			while ((data = (ChessInf) in.readObject()) != null) {
-				//System.out.println(chessInf.getFrom() + " "+ chessInf.getTo().getCol());
 				if(data.getFrom() == null) {
-					ghestroom = new GhestRoom(this);
 					setFrame(ghestroom);
 					ghestroom.setData(data);
 					ghestroom.printDisplay(data.getId());
+					if(data.getId() == null) {
+						setFrame(ui);
+					}
 				}
 				else {
 					ui.getGame().handleRemoteMove(data);
 					ui.refresh();
 				}
 			}
-
 		} catch (IOException e){
 			
 		}catch (ClassNotFoundException e) {

@@ -33,6 +33,6 @@ public class StatusPanel extends JPanel {
 	}
 	public void updateStatus() {
 		Color turn = ui.getGame().getCurrentTurn();
-		statusLabel.setText((turn == Color.WHITE ? "백" : "흑") + "의 차례");
+		statusLabel.setText((turn == model.Color.WHITE ? "백" : "흑") + "의 차례");
 	}
 }
