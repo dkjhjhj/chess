@@ -80,7 +80,6 @@ public class ChessGame {
 		}
 	}
 	
-	
 	private void changeTurn() {
 		currentTurn = (currentTurn == Color.WHITE) ? Color.BLACK : Color.WHITE;
 	}
