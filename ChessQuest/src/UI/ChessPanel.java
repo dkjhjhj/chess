@@ -8,13 +8,13 @@ import javax.swing.*;
 import ServerClient.ChessInf;
 import ServerClient.Client;
 import game.*;
-import model.*;
-import model.Color;
+import game.manager.GameManager;
+import game.model.*;
 import model.piece.*;
 
 public class ChessPanel extends JPanel {
 	private gameUI ui;
-	private ChessSquare[][] squares = new ChessSquare[ChessGame.BOARD_HEIGHT][ChessGame.BOARD_WIDTH];
+	private ChessSquare[][] squares = new ChessSquare[GameManager.BOARD_HEIGHT][GameManager.BOARD_WIDTH];
 	private Position selected = null;
 	private List<Position> positions = null;
 	private ChessInf data;
@@ -26,9 +26,9 @@ public class ChessPanel extends JPanel {
 
 	public ChessPanel(gameUI ui) {
 		this.ui = ui;
-		setLayout(new GridLayout(ChessGame.BOARD_HEIGHT, ChessGame.BOARD_WIDTH));
-		for(int row=0;row<ChessGame.BOARD_HEIGHT;row++) {
-			for(int col=0;col<ChessGame.BOARD_WIDTH;col++) {
+		setLayout(new GridLayout(GameManager.BOARD_HEIGHT, GameManager.BOARD_WIDTH));
+		for(int row=0;row<GameManager.BOARD_HEIGHT;row++) {
+			for(int col=0;col<GameManager.BOARD_WIDTH;col++) {
 				final ChessSquare square = new ChessSquare(row, col);
 				square.addActionListener(new ActionListener() {
 					public void actionPerformed(ActionEvent e) {
@@ -41,7 +41,7 @@ public class ChessPanel extends JPanel {
 		}
 	}
 	private void handleClick(int r, int c) {
-		ChessGame game = ui.getGame();
+		GameManager game = ui.getGame();
 		game.handleBoardClick(new Position(r, c));
 		data = new ChessInf(selected, new Position(r, c), null, null);
 		client = ui.getClient();
@@ -55,15 +55,15 @@ public class ChessPanel extends JPanel {
 		selected = null;
 	}
 	public void refresh() {
-		ChessGame game = ui.getGame();
+		GameManager game = ui.getGame();
 		if(selected != null) {
 			positions = game.getPossibleMoves(selected);
 		}
 		else {
 			positions = null;
 		}
-		for (int row = 0; row < ChessGame.BOARD_HEIGHT; row++) {
-			for (int col = 0; col < ChessGame.BOARD_WIDTH; col++) {
+		for (int row = 0; row < GameManager.BOARD_HEIGHT; row++) {
+			for (int col = 0; col < GameManager.BOARD_WIDTH; col++) {
 				ChessSquare button = squares[row][col];
 
 				button.setOpaque(true);

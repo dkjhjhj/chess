@@ -1,6 +1,6 @@
-package quest;
+package game.quest;
 
-import model.Color;
+import game.model.Color;
 import model.piece.Piece;
 
 public abstract class Quest {

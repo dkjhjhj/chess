@@ -1,7 +1,8 @@
-package quest;
+package game.quest;
 
-import model.Color;
-import model.Position;
+import game.manager.QuestManager;
+import game.model.Color;
+import game.model.Position;
 import model.piece.Pawn;
 
 public class QuestManagerTest {

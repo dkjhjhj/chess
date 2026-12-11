@@ -1,9 +1,9 @@
-package rule.special;
+package game.rule.special;
 
-import model.Board;
-import model.Color;
-import model.Move;
-import model.Position;
+import game.model.Board;
+import game.model.Color;
+import game.model.Move;
+import game.model.Position;
 import model.piece.Bishop;
 import model.piece.Knight;
 import model.piece.Pawn;

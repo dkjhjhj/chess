@@ -1,7 +1,7 @@
 package model.piece;
 
-import model.Color;
-import model.Position;
+import game.model.Color;
+import game.model.Position;
 
 public class Bishop extends SlidingPiece {
 	public Bishop(Color color, Position position) {

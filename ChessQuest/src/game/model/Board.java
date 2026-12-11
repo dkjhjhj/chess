@@ -1,15 +1,15 @@
-package model;
+package game.model;
 
 import java.util.Stack;
 
-import game.ChessGame;
+import game.manager.GameManager;
+import game.rule.special.Castling;
+import game.rule.special.EnPassant;
+import game.rule.special.Promotion;
 import model.piece.King;
 import model.piece.Piece;
 import model.piece.PieceType;
 import model.piece.Rook;
-import rule.special.Castling;
-import rule.special.EnPassant;
-import rule.special.Promotion;
 
 public class Board {
 	private Piece[][] board;
@@ -20,7 +20,7 @@ public class Board {
 	private Promotion promotion = new Promotion();
 	
 	public Board() {
-		board = new Piece[ChessGame.BOARD_HEIGHT][ChessGame.BOARD_WIDTH];
+		board = new Piece[GameManager.BOARD_HEIGHT][GameManager.BOARD_WIDTH];
 	}
 	
 	public Piece getPiece(Position position) {
@@ -178,7 +178,7 @@ public class Board {
 		King king = (King)getPiece(move.getTo());
 		
 		int row = move.getFrom().getRow();
-		int rookFromCol = (direction == King.LEFT) ? 0 : ChessGame.BOARD_WIDTH - 1;
+		int rookFromCol = (direction == King.LEFT) ? 0 : GameManager.BOARD_WIDTH - 1;
 		
 		Position rookFrom = new Position(row, rookFromCol);
 		Position rookTo = rook.getPosition();
@@ -226,7 +226,7 @@ public class Board {
 	}
 	
 	public boolean isInside(int row, int col) {
-		return row >= 0 && row < ChessGame.BOARD_HEIGHT
-				&& col >= 0 && col < ChessGame.BOARD_WIDTH;
+		return row >= 0 && row < GameManager.BOARD_HEIGHT
+				&& col >= 0 && col < GameManager.BOARD_WIDTH;
 	}
 }

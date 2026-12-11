@@ -1,13 +1,13 @@
-package rule.special;
+package game.rule.special;
 
-import game.ChessGame;
-import model.Board;
-import model.Color;
-import model.Position;
+import game.manager.GameManager;
+import game.manager.RuleManager;
+import game.model.Board;
+import game.model.Color;
+import game.model.Position;
 import model.piece.King;
 import model.piece.Piece;
 import model.piece.Rook;
-import rule.RuleManager;
 
 public class Castling {
 	public int getAvailableDirections(Board board, Piece piece) {
@@ -25,7 +25,7 @@ public class Castling {
 		int kingR = king.getPosition().getRow();
 		
 		Position leftSidePosition = new Position(kingR, 0);
-		Position rightSidePosition = new Position(kingR, ChessGame.BOARD_WIDTH - 1);
+		Position rightSidePosition = new Position(kingR, GameManager.BOARD_WIDTH - 1);
 		
 		int direction = 0;
 		
@@ -53,7 +53,7 @@ public class Castling {
 	
 	public Position rookFrom(King king, int direction) {
 		int row = king.getPosition().getRow();
-		int col = (direction == King.LEFT) ? 0 : ChessGame.BOARD_WIDTH - 1;
+		int col = (direction == King.LEFT) ? 0 : GameManager.BOARD_WIDTH - 1;
 		
 		return new Position(row, col);
 	}
@@ -84,7 +84,7 @@ public class Castling {
 		int kingC = king.getPosition().getCol();
 		
 		int step = (side == King.LEFT) ? -1 : 1;
-		int limit = (side == King.LEFT) ? 0 : ChessGame.BOARD_WIDTH - 1;
+		int limit = (side == King.LEFT) ? 0 : GameManager.BOARD_WIDTH - 1;
 		
 		for(int i = kingC + step; i != limit; i += step) {
 			Position position = new Position(kingR, i);

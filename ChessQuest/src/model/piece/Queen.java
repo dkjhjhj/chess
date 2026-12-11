@@ -1,7 +1,7 @@
 package model.piece;
 
-import model.Color;
-import model.Position;
+import game.model.Color;
+import game.model.Position;
 
 public class Queen extends SlidingPiece {
 	public Queen(Color color, Position position) {

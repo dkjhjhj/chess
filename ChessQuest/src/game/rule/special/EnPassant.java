@@ -1,8 +1,8 @@
-package rule.special;
+package game.rule.special;
 
-import model.Board;
-import model.Move;
-import model.Position;
+import game.model.Board;
+import game.model.Move;
+import game.model.Position;
 import model.piece.Pawn;
 import model.piece.Piece;
 

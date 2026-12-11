@@ -3,10 +3,10 @@ package model.piece;
 import java.util.ArrayList;
 import java.util.List;
 
-import model.Board;
-import model.Color;
-import model.Position;
-import rule.RuleManager;
+import game.manager.RuleManager;
+import game.model.Board;
+import game.model.Color;
+import game.model.Position;
 
 public abstract class Piece {
 	protected Color color;
