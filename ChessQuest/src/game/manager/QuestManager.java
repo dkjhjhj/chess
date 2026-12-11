@@ -5,11 +5,14 @@ import java.util.List;
 import java.util.Stack;
 
 import game.model.Color;
+import game.model.Move;
+import game.model.piece.Piece;
 import game.quest.Quest;
 import game.quest.QuestEvent;
 import game.quest.QuestGenerator;
 
 public class QuestManager {
+	private GameManager manager;
 	private QuestGenerator generator;
 	
 	private List<Quest> blackQuests = new ArrayList<>();
@@ -21,8 +24,20 @@ public class QuestManager {
 			Color.BLACK
 	};
 	
-	public QuestManager() {
+	public QuestManager(GameManager manager) {
+		this.manager = manager;
 		generator = new QuestGenerator();
+	}
+	
+	private QuestEvent toQuestEvent(Move move) {
+		Piece piece = manager.getPiece(move.getTo());
+		
+		QuestEvent event = new QuestEvent(piece);
+		event.setCapturedPiece(move.getCapturedPiece());
+		event.setPromotionType(move.getPromotionType());
+		event.setCastlingDirection(move.getCastlingDirection());
+		
+		return event;
 	}
 	
 	public void generateQuest(Color color) {
@@ -35,7 +50,8 @@ public class QuestManager {
 		addQuest(quest, color);
 	}
 	
-	public void updateQuests(QuestEvent event, Color color) {
+	public void updateQuests(Move move, Color color) {
+		QuestEvent event = toQuestEvent(move);
 		List<Quest> quests = getQuests(color);
 		
 		for(Quest quest : quests) {
