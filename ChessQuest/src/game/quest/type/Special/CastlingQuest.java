@@ -1,9 +1,9 @@
 package game.quest.type.Special;
 
 import game.model.Color;
+import game.model.piece.Piece;
 import game.quest.Quest;
 import game.quest.QuestEvent;
-import model.piece.Piece;
 
 public class CastlingQuest extends Quest{
 	private int castlingDirection;

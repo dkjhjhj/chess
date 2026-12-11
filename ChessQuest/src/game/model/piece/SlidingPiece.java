@@ -1,4 +1,4 @@
-package model.piece;
+package game.model.piece;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -1,10 +1,10 @@
 package game.quest.type.Special;
 
 import game.model.Color;
+import game.model.piece.Piece;
+import game.model.piece.PieceType;
 import game.quest.Quest;
 import game.quest.QuestEvent;
-import model.piece.Piece;
-import model.piece.PieceType;
 
 public class PromotionQuest extends Quest{
 	public PromotionQuest(String title, String description, Color color,

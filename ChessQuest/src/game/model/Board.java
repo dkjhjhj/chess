@@ -3,13 +3,13 @@ package game.model;
 import java.util.Stack;
 
 import game.manager.GameManager;
+import game.model.piece.King;
+import game.model.piece.Piece;
+import game.model.piece.PieceType;
+import game.model.piece.Rook;
 import game.rule.special.Castling;
 import game.rule.special.EnPassant;
 import game.rule.special.Promotion;
-import model.piece.King;
-import model.piece.Piece;
-import model.piece.PieceType;
-import model.piece.Rook;
 
 public class Board {
 	private Piece[][] board;

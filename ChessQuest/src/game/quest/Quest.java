@@ -1,7 +1,7 @@
 package game.quest;
 
 import game.model.Color;
-import model.piece.Piece;
+import game.model.piece.Piece;
 
 public abstract class Quest {
 	protected String title;

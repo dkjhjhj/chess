@@ -1,9 +1,9 @@
 package game.quest.type.Move;
 
 import game.model.Color;
+import game.model.piece.Piece;
 import game.quest.Quest;
 import game.quest.QuestEvent;
-import model.piece.Piece;
 
 public class CapturedQuest extends Quest{
 	public CapturedQuest(String title, String description, int target, Color color,

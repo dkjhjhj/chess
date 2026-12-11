@@ -10,7 +10,7 @@ import ServerClient.Client;
 import game.*;
 import game.manager.GameManager;
 import game.model.*;
-import model.piece.*;
+import game.model.piece.*;
 
 public class ChessPanel extends JPanel {
 	private gameUI ui;

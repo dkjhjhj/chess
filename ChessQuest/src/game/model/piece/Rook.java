@@ -1,4 +1,4 @@
-package model.piece;
+package game.model.piece;
 
 import game.model.Color;
 import game.model.Position;

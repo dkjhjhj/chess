@@ -3,8 +3,8 @@ package game.rule.special;
 import game.model.Board;
 import game.model.Move;
 import game.model.Position;
-import model.piece.Pawn;
-import model.piece.Piece;
+import game.model.piece.Pawn;
+import game.model.piece.Piece;
 
 public class EnPassant {
 	private Piece enPassantPawn;

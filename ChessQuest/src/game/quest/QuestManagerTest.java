@@ -3,7 +3,7 @@ package game.quest;
 import game.manager.QuestManager;
 import game.model.Color;
 import game.model.Position;
-import model.piece.Pawn;
+import game.model.piece.Pawn;
 
 public class QuestManagerTest {
 
