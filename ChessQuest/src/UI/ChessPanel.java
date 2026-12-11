@@ -43,7 +43,7 @@ public class ChessPanel extends JPanel {
 	private void handleClick(int r, int c) {
 		ChessGame game = ui.getGame();
 		game.handleBoardClick(new Position(r, c));
-		data = new ChessInf(selected, new Position(r, c), null, null);
+		data = new ChessInf(selected, new Position(r, c), null, null,null);
 		client = ui.getClient();
 		if(selected != null && game.getPossibleMoves(selected).contains(new Position(r, c))) {
 			client.sendMessage(data);
@@ -89,7 +89,7 @@ public class ChessPanel extends JPanel {
 		if (piece == null) {
 			return "";
 		}
-		boolean white = (piece.getColor() == Color.WHITE);
+		boolean white = (piece.getColor() == model.Color.WHITE);
 
 		if (piece instanceof King)   return white ? "♔" : "♚";
 		if (piece instanceof Queen)  return white ? "♕" : "♛";

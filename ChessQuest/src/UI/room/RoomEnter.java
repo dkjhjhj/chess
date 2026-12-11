@@ -55,9 +55,9 @@ public class RoomEnter extends JPanel{
 		b_roomcraete = new JButton("입장하기");
 		b_roomcraete.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				data = new ChessInf(null,null,t_user.getText(),t_code.getText());
-				client.connectToServer();
-				client.setFrame(new GhestRoom(client));
+				data = new ChessInf(null,null,t_user.getText(),t_code.getText(),null);
+				//client.connectToServer();
+				client.sendMessage(data);
 			}
 		});
 		b_roomcraete.setPreferredSize(new Dimension(300, 70));

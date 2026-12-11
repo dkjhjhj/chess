@@ -9,7 +9,8 @@ import java.awt.*;
 public class Promotion{
 	private JFrame frame;
 	private Client client;
-	private JButton b_Queen, b_Rook, b_Bishop, b_Knight, b_result;
+	private JCheckBox b_Queen, b_Rook, b_Bishop, b_Knight;
+	private JButton b_result;
 	public Promotion() {
 		//this.client = client;
 		buildGUI();
@@ -17,7 +18,7 @@ public class Promotion{
 
 	public void buildGUI() {
 		b_result = new JButton("확인");
-		frame = new JFrame("기본 화면");
+		frame = new JFrame("프로모션");
 		frame.setLayout(new BorderLayout());
 		frame.setSize(700,300);
 		frame.add(selectPiece(),BorderLayout.CENTER);
@@ -27,10 +28,10 @@ public class Promotion{
 	}
 	public JPanel selectPiece() {
 		JPanel selectPiece = new JPanel(new GridLayout(1,4));
-		b_Queen = new JButton();
-		b_Rook = new JButton();
-		b_Bishop = new JButton();
-		b_Knight = new JButton();
+		b_Queen = new JCheckBox("퀸");
+		b_Rook = new JCheckBox("룩");
+		b_Bishop = new JCheckBox("비숍");
+		b_Knight = new JCheckBox("나이트");
 		selectPiece.add(b_Queen);
 		selectPiece.add(b_Rook);
 		selectPiece.add(b_Bishop);
