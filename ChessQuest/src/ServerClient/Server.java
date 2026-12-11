@@ -4,6 +4,9 @@ package ServerClient;
 import java.awt.*;
 import java.awt.event.*;
 import javax.swing.*;
+
+import UI.room.GhestRoom;
+
 import java.lang.Thread;
 import java.io.BufferedInputStream;
 import java.io.BufferedReader;
@@ -34,7 +37,10 @@ public class Server {
 	private ServerSocket serverSocket;
 	private Thread acceptThread = null;
 	private Vector<ClientHandler> users = new Vector<>();
-	
+	private Vector<String> id = new Vector<>();
+	private Vector<String> code = new Vector<>();
+	private Vector<GhestRoom> ghestroom = new Vector<>();
+	private Vector<ClientInf> clientinf = new Vector<>();
 	
 	public Server(int port) {
 		this.port = port;
@@ -100,7 +106,6 @@ public class Server {
 	}
 	private void startServer() {
 		Socket clientSocket = null;
-		
 		try {
 			serverSocket = new ServerSocket(port);
 			printDisplay("서버가 시작되었습니다.");
@@ -113,7 +118,7 @@ public class Server {
 				cHandler.start();
 			}
 		}catch (SocketException e){
-			printDisplay("서버 소켓 종료");
+			printDisplay("서버 소켓 종료" + e.getMessage() + port);
 		}
 		catch (IOException e){
 			printDisplay("서버 오류> " + e.getMessage());
@@ -197,9 +202,7 @@ public class Server {
 				in = new ObjectInputStream(cs.getInputStream());
 				ChessInf chessInf;
 				while ((chessInf = (ChessInf) in.readObject()) != null) {
-					
 					broadcasting(chessInf);
-					System.out.println(chessInf.getFrom() + " "+ chessInf.getTo().getCol());
 				}
 
 			} catch (IOException e){
@@ -242,11 +245,30 @@ public class Server {
 			}
 		}
 		private void broadcasting(ChessInf data) {
-			for(int i=0;i<users.size();i++) {
-				printDisplay("(" + data.from.getRow() + ", " + data.from.getCol()+") -> ("+ data.to.getRow() + ", " + data.to.getCol()+")");
-				users.get(i).sendMessage(data);
+			if(data.getFrom() != null) {
+				for(int i=0;i<users.size();i++) {
+					printDisplay("(" + data.getFrom().getRow() + ", " + data.getFrom().getCol()+") -> ("+ data.getTo().getRow() + ", " + data.getTo().getCol()+")");
+					users.get(i).sendMessage(data);
+				}
 			}
-		}
+			if(data.getId() != null) {
+				//clientinf.add(new ClinetInf(users.,data.getCode()))
+				id.add(data.getId());
+				code.add(data.getCode());
+				//ghestroom.add(data.getGhestRoom());
+			}
+			for(int i=0;i<users.size();i++) {
+				if(data.getGhestRoom() == null) {
+					if(code.get(i) == data.getCode()) {
+						//data.setGhestRoom(ghestroom.get(i));
+						users.get(i).sendMessage(data);
+					}
+				}
+				else {
+					users.get(i).sendMessage(data);
+				}
+			}
+		} 
 		
 		@Override
 		public void run() {
@@ -255,7 +277,7 @@ public class Server {
 	}
 	
 	public static void main(String[] args) {
-		int serverPort = 54321;
+		int serverPort = 7777;
 		Server a = new Server(serverPort);
 	}
 }

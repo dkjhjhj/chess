@@ -6,6 +6,7 @@ import java.awt.event.ActionListener;
 
 import javax.swing.*;
 import ServerClient.Client;
+import UI.room.RoomUI;
 
 public class StartUI extends JPanel{
 	private JButton b_start, b_exit;
@@ -39,7 +40,7 @@ public class StartUI extends JPanel{
 		b_start.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				client.connectToServer();
-				
+				//client.setFrame(new RoomUI(client));
 			}
 		});
 		b_start.setPreferredSize(new Dimension(300, 70));
