@@ -1,4 +1,4 @@
-package game.rule.special;
+package game.model.special;
 
 import game.model.Board;
 import game.model.Move;

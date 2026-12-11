@@ -7,9 +7,9 @@ import game.model.piece.King;
 import game.model.piece.Piece;
 import game.model.piece.PieceType;
 import game.model.piece.Rook;
-import game.rule.special.Castling;
-import game.rule.special.EnPassant;
-import game.rule.special.Promotion;
+import game.model.special.Castling;
+import game.model.special.EnPassant;
+import game.model.special.Promotion;
 
 public class Board {
 	private Piece[][] board;

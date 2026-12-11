@@ -50,15 +50,23 @@ public class QuestManager {
 		addQuest(quest, color);
 	}
 	
-	public void updateQuests(Move move, Color color) {
+	public int updateQuests(Move move, Color color) {
 		QuestEvent event = toQuestEvent(move);
 		List<Quest> quests = getQuests(color);
 		
+		int score = 0;
+		
 		for(Quest quest : quests) {
 			quest.update(event);
+			
+			if(quest.isCompleted()) {
+				score += quest.getScore();
+			}
 		}
 		
 		events.add(event);
+		
+		return score;
 	}
 	
 	public void undoUpdateQuests() {

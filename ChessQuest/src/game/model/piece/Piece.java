@@ -11,6 +11,7 @@ import game.model.Position;
 public abstract class Piece {
 	protected Color color;
 	protected Position position;
+	protected int score;
 	
 	public Piece(Color color, Position position) {
 		this.color = color;
@@ -27,6 +28,14 @@ public abstract class Piece {
 	
 	public void setPosition(Position position) {
 		this.position = position;
+	}
+	
+	public int getScore() {
+		return score;
+	}
+	
+	public void setScore(int score) {
+		this.score = score;
 	}
 	
 	public List<Position> getPossibleMoves(Board board) {

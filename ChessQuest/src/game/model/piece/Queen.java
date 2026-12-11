@@ -6,6 +6,7 @@ import game.model.Position;
 public class Queen extends SlidingPiece {
 	public Queen(Color color, Position position) {
 		super(color, position);
+		score = 9;
 	}
 	
 	@Override
