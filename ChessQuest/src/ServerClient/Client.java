@@ -38,7 +38,7 @@ public class Client {
 	private Thread receiveThread;
 	private gameUI ui;
 	private GhestRoom ghestroom = new GhestRoom(this);
-	private String id, code;
+	private int count = 0;
 	
 	
 	public Client(String serverAddress, int serverPort) {
@@ -63,12 +63,6 @@ public class Client {
 	}
 	public gameUI getGameUI() {
 		return ui;
-	}
-	public String getid() {
-		return id;
-	}
-	public String getCode() {
-		return code;
 	}
 	public void connectToServer() {
 		try {
@@ -103,10 +97,6 @@ public class Client {
 	public void sendMessage(ChessInf data) {
 		try {
 			ChessInf chessInf = data;
-			if(data.getId()!=null) {
-				id=data.getId();
-				code=data.getCode();
-			}
 			out.writeObject(chessInf);
 			out.flush();
 		} catch (IOException e){
@@ -122,10 +112,18 @@ public class Client {
 			in = new ObjectInputStream(socket.getInputStream());
 			ChessInf data;
 			while ((data = (ChessInf) in.readObject()) != null) {
+				setFrame(ghestroom);
+				ghestroom.setData(data);
 				if(data.getFrom() == null) {
-					setFrame(ghestroom);
-					ghestroom.setData(data);
+					if(count == 0) {
+						for(int i=0;i<data.getIds().size();i++) {
+							ghestroom.printDisplay(data.getIds().get(i));
+						}
+						count++;
+					}
+					else {
 					ghestroom.printDisplay(data.getId());
+					}
 					if(data.getId() == null) {
 						setFrame(ui);
 					}

@@ -1,6 +1,7 @@
 package ServerClient;
 
 import java.io.Serializable;
+import java.util.Vector;
 
 import UI.room.GhestRoom;
 import game.model.Position;
@@ -12,12 +13,14 @@ public class ChessInf implements Serializable{
 	private String id;
 	private String code;
 	private String roomname;
-	public ChessInf(Position from, Position to, String id, String code, String roomname) {
+	private Vector<String> ids;
+	public ChessInf(Position from, Position to, String id, String code, String roomname, Vector<String> ids) {
 		this.id = id;
 		this.code=code;
 		this.from = from;
 		this.to = to;
 		this.roomname=roomname;
+		this.ids = ids;
 	}
 
 	public String getId() {
@@ -35,9 +38,14 @@ public class ChessInf implements Serializable{
 	public Position getTo() {
 		return to;
 	}
-
 	public void setRoomname(String roomname) {
 		this.roomname=roomname;
+	}
+	public void setIds(Vector<String> ids) {
+		this.ids = ids;
+	}
+	public Vector<String> getIds(){
+		return ids;
 	}
 	
 }
