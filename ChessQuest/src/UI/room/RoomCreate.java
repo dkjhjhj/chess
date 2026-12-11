@@ -68,7 +68,7 @@ public class RoomCreate extends JPanel{
 				data = new ChessInf(null,null,t_user.getText(),t_code.getText());
 				client.sendMessage(data);
 				//client.setGhestRoom(ghestroom);
-				client.setFrame(ghestroom);
+				//client.setFrame(ghestroom);
 				//System.out.println(t_code.getText());
 			}
 		});

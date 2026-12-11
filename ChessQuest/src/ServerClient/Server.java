@@ -30,8 +30,7 @@ import java.util.Vector;
 public class Server {
 	private JFrame frame;
 	private JTextArea t_display;
-	private JTextField t_input;
-	private JButton b_send, b_connect, b_disconnect;
+	private JButton b_connect, b_disconnect;
 	private JButton b_exit;
 	private int port;
 	private ServerSocket serverSocket;
@@ -53,7 +52,6 @@ public class Server {
 	private void buildGUI() {
 		frame.add(creatDisplayPanel(),BorderLayout.CENTER);
 		JPanel P_input = new JPanel(new BorderLayout());
-		//P_input.add(creatInputPanel(),BorderLayout.NORTH);
 		P_input.add(creatControlPanel(),BorderLayout.SOUTH);
 		frame.add(P_input,BorderLayout.SOUTH);
 	}
@@ -152,50 +150,17 @@ public class Server {
 	
 	public class ClientHandler extends Thread{
 		private Socket clientSocket;
-		private String uid;
+		//private String uid;
 		private ObjectOutputStream out;
 		private ObjectInputStream in;
 		//private ChessInf chessInf;
+		private String uid, ucode;
 		
 		public ClientHandler(Socket clientSocket) {
 			this.clientSocket = clientSocket;
 		}
-		/*private void receiveMessages(Socket cs) {
-			try {
-				BufferedReader in = new BufferedReader(new InputStreamReader(cs.getInputStream(),"UTF-8"));
-				out = new BufferedWriter(new OutputStreamWriter(cs.getOutputStream(),"UTF-8"));
-				String msg;
-				while ((msg = in.readLine())!= null) {
-					if(msg.startsWith("/uid:")) {//msg의 첫시작문자가 /uid: 맞으면
-						uid = msg.substring(5);//msg의 5번인덱스부터 끝까지
-						printDisplay("새 참가자: " +uid);
-						printDisplay("현재 참가자 수:"+users.size());
-					}
-					else {
-						msg=uid + ":" + msg;
-						printDisplay(msg);
-						//out.write("'" + msg + "' ... echo\n");
-						//out.flush();
-						broadcasting(msg);
-					}
-				}
-				users.remove(this);
-				printDisplay("클라이언트가 연결을 종료했습니다.");
-				printDisplay("현재 참가자 수:"+users.size());//벡터의 개수
-			} catch (IOException e){
-				printDisplay("서버 읽기 오류> " + e.getMessage());
-				printDisplay("클라이언트가 연결을 종료했습니다.");
-			}
-			finally {
-				try {
-					cs.close();
-				} catch (IOException e){
-					printDisplay("서버 닫기 오류> " + e.getMessage());
-					System.err.println("서버 닫기 오류> " + e.getMessage());
-					System.exit(-1);
-				}
-			}
-		}*/
+		
+		
 		private void receiveMessages(Socket cs) {
 			try {
 				out = new ObjectOutputStream(new DataOutputStream(cs.getOutputStream()));
@@ -221,15 +186,7 @@ public class Server {
 			}*/
 		}
 
-		/*private void sendMessage(String msg) {
-			try {
-				out.write(msg + "\n");
-				out.flush();
-			} catch (IOException e){
-				System.err.println("클라이언트 쓰기 오류> " + e.getMessage());
-				return;
-			} 
-		}*/
+		
 		private void sendMessage(ChessInf data) {
 			
 			try {
@@ -252,23 +209,19 @@ public class Server {
 				}
 			}
 			if(data.getId() != null) {
-				//clientinf.add(new ClinetInf(users.,data.getCode()))
+				clientinf.add(new ClientInf(this ,data.getCode()));
 				id.add(data.getId());
 				code.add(data.getCode());
 				//ghestroom.add(data.getGhestRoom());
 			}
 			for(int i=0;i<users.size();i++) {
-				if(data.getGhestRoom() == null) {
-					if(code.get(i) == data.getCode()) {
-						//data.setGhestRoom(ghestroom.get(i));
-						users.get(i).sendMessage(data);
-					}
-				}
-				else {
+				if(clientinf.get(i).getCode() == data.getCode()) {
+					//data.setGhestRoom(ghestroom.get(i));
 					users.get(i).sendMessage(data);
 				}
+				
 			}
-		} 
+		}
 		
 		@Override
 		public void run() {

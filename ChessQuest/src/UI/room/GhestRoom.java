@@ -6,6 +6,7 @@ import java.awt.event.ActionListener;
 
 import javax.swing.*;
 
+import ServerClient.ChessInf;
 import ServerClient.Client;
 import UI.gameUI;
 
@@ -14,13 +15,14 @@ public class GhestRoom extends JPanel{
 	private JTextArea t_display;
 	private JLabel l_user, l_roomname;
 	private Client client;
+	private ChessInf data;
 	
 	public GhestRoom(Client client) {
 		this.client = client;
 		buildGUI();
 	}
 	public void buildGUI() {
-		l_roomname = new JLabel("방 이름:");
+		l_roomname = new JLabel("방 이름 : ");
 		l_roomname.setFont(new Font(null, Font.PLAIN, 30));
 		l_user = new JLabel("참여목록");
 		l_user.setFont(new Font(null, Font.PLAIN, 30));
@@ -55,9 +57,13 @@ public class GhestRoom extends JPanel{
 		gameStartPanel.add(b_roomcraete);
 		return gameStartPanel;
 	}
-	private void printDisplay(String msg) {
+	public void printDisplay(String msg) {
 		t_display.append(msg + "\n");
 		t_display.setCaretPosition(t_display.getDocument().getLength());
+	}
+	public void setData(ChessInf data) {
+		this.data=data;
+		l_roomname.setText("방 이름 : "+data.getId());
 	}
 	public static void main(String[] args) {
 		GhestRoom a = new GhestRoom(new Client("127.0.0.2", 54321));
