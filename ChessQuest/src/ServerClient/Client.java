@@ -25,6 +25,7 @@ import java.io.Writer;
 import java.net.InetAddress;
 import java.net.Socket;
 import java.net.UnknownHostException;
+import java.util.ArrayList;
 
 //2271103 박성민
 public class Client {
@@ -40,6 +41,7 @@ public class Client {
 	private ObjectInputStream in;
 	private Thread receiveThread;
 	private gameUI ui;
+	private GhestRoom ghestroom = null;
 	private String id, code;
 	
 	
@@ -52,7 +54,6 @@ public class Client {
 		frame.setSize(700,600);
 		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		frame.setVisible(true);
-		
 		
 	}
 	public void setFrame(JPanel panel) {
@@ -67,25 +68,28 @@ public class Client {
 	public gameUI getGameUI() {
 		return ui;
 	}
-	public void setCode(String code) {
-		this.code = code;
+	public GhestRoom getGhestRoom() {
+		return ghestroom;
+	}
+	public String getid() {
+		return id;
+	}
+	public String getCode() {
+		return code;
 	}
 	public void connectToServer() {
 		try {
 			ui = new gameUI(Client.this);
 			setFrame(new RoomUI(Client.this));
 			socket = new Socket(serverAddress, serverPort);
-			out = new ObjectOutputStream(new DataOutputStream(socket.getOutputStream()));				
+			out = new ObjectOutputStream(new DataOutputStream(socket.getOutputStream()));
 			receiveThread = new Thread(new Runnable() {
-
 				@Override
 				public void run() {
 					while(receiveThread == Thread.currentThread()) {
 						receiveMessage();
 					}
-					
-				}
-				
+				}		
 			});
 			receiveThread.start();
 		} catch (IOException e){
@@ -106,6 +110,11 @@ public class Client {
 	public void sendMessage(ChessInf data) {
 		try {
 			ChessInf chessInf = data;
+			if(id==null) {
+				id=data.getId();
+				code=data.getCode();
+				//ghestroom=data.getGhestRoom();
+			}
 			out.writeObject(chessInf);
 			out.flush();
 		} catch (IOException e){
@@ -116,17 +125,20 @@ public class Client {
 			return;
 		}
 	}
-	
 	private void receiveMessage() {
 		try {
-			ChessInf data;
 			in = new ObjectInputStream(socket.getInputStream());
-			ChessInf chessInf;
-			while ((chessInf = (ChessInf) in.readObject()) != null) {
-				System.out.println(chessInf.getFrom() + " "+ chessInf.getTo().getCol());
-				data = chessInf;
-				ui.getGame().handleRemoteMove(data);
-				ui.refresh();
+			ChessInf data;
+			while ((data = (ChessInf) in.readObject()) != null) {
+				//System.out.println(chessInf.getFrom() + " "+ chessInf.getTo().getCol());
+				if(data.getFrom() == null) {
+					//setFrame(data.getGhestRoom());
+				}
+				else {
+					ui.getGame().handleRemoteMove(data);
+					ui.refresh();
+				}
+				
 			}
 
 		} catch (IOException e){
@@ -138,7 +150,7 @@ public class Client {
 
 	public static void main(String[] args) {
 		String serverAddress = "127.0.0.2";
-		int serverPort = 54321;
+		int serverPort = 7777;
 		Client a = new Client(serverAddress, serverPort);
 	}
 }

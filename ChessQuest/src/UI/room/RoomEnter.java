@@ -6,6 +6,7 @@ import java.awt.event.ActionListener;
 
 import javax.swing.*;
 
+import ServerClient.ChessInf;
 import ServerClient.Client;
 import UI.gameUI;
 
@@ -14,6 +15,7 @@ public class RoomEnter extends JPanel{
 	private JTextField t_user, t_code;
 	private JLabel l_user, l_code;
 	private Client client;
+	private ChessInf data;
 	
 	public RoomEnter(Client client) {
 		this.client = client;
@@ -53,6 +55,8 @@ public class RoomEnter extends JPanel{
 		b_roomcraete = new JButton("입장하기");
 		b_roomcraete.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
+				data = new ChessInf(null,null,t_user.getText(),t_code.getText());
+				client.connectToServer();
 				client.setFrame(new GhestRoom(client));
 			}
 		});

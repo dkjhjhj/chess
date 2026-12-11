@@ -6,6 +6,7 @@ import java.awt.event.ActionListener;
 
 import javax.swing.*;
 
+import ServerClient.ChessInf;
 import ServerClient.Client;
 import UI.gameUI;
 
@@ -14,6 +15,8 @@ public class RoomCreate extends JPanel{
 	private JTextField t_user, t_roomname, t_code;
 	private JLabel l_user, l_roomname, l_code;
 	private Client client;
+	private GhestRoom ghestroom;
+	private ChessInf data;
 	
 	public RoomCreate(Client client) {
 		this.client = client;
@@ -55,14 +58,18 @@ public class RoomCreate extends JPanel{
 		return textPanel;
 	}
 	public JPanel roomCraetePanel() {
+		
 		JFrame frame = client.getFrame();
 		JPanel roomCraetePanel = new JPanel();
 		b_roomcraete = new JButton("생성하기");
 		b_roomcraete.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				client.setFrame(new GhestRoom(client));
-				client.setCode(t_code.getText());
-				System.out.println(t_code.getText());
+				ghestroom = new GhestRoom(client);
+				data = new ChessInf(null,null,t_user.getText(),t_code.getText());
+				client.sendMessage(data);
+				//client.setGhestRoom(ghestroom);
+				client.setFrame(ghestroom);
+				//System.out.println(t_code.getText());
 			}
 		});
 		b_roomcraete.setPreferredSize(new Dimension(300, 70));
