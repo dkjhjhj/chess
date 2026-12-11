@@ -5,9 +5,9 @@ import game.manager.RuleManager;
 import game.model.Board;
 import game.model.Color;
 import game.model.Position;
-import model.piece.King;
-import model.piece.Piece;
-import model.piece.Rook;
+import game.model.piece.King;
+import game.model.piece.Piece;
+import game.model.piece.Rook;
 
 public class Castling {
 	public int getAvailableDirections(Board board, Piece piece) {

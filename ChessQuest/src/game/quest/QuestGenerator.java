@@ -3,17 +3,17 @@ package game.quest;
 import java.util.Random;
 
 import game.model.Color;
+import game.model.piece.Bishop;
+import game.model.piece.King;
+import game.model.piece.Knight;
+import game.model.piece.Pawn;
+import game.model.piece.Piece;
+import game.model.piece.Queen;
+import game.model.piece.Rook;
 import game.quest.type.Move.CapturedQuest;
 import game.quest.type.Move.MoveQuest;
 import game.quest.type.Special.CastlingQuest;
 import game.quest.type.Special.PromotionQuest;
-import model.piece.Bishop;
-import model.piece.King;
-import model.piece.Knight;
-import model.piece.Pawn;
-import model.piece.Piece;
-import model.piece.Queen;
-import model.piece.Rook;
 
 public class QuestGenerator {
 	private Class<? extends Piece>[] pieces = new Class[] {

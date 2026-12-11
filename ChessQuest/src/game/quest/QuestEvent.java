@@ -1,7 +1,7 @@
 package game.quest;
 
-import model.piece.Piece;
-import model.piece.PieceType;
+import game.model.piece.Piece;
+import game.model.piece.PieceType;
 
 public class QuestEvent {
 	private Piece piece;

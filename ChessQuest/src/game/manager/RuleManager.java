@@ -3,8 +3,8 @@ package game.manager;
 import game.model.Board;
 import game.model.Color;
 import game.model.Position;
-import model.piece.King;
-import model.piece.Piece;
+import game.model.piece.King;
+import game.model.piece.Piece;
 
 public class RuleManager {
 	public static boolean isKingInCheck(Board board, Piece king) {

@@ -1,4 +1,4 @@
-package model.piece;
+package game.model.piece;
 
 public enum PieceType {
 	QUEEN,

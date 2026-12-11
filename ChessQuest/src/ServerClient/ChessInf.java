@@ -4,7 +4,7 @@ import java.io.Serializable;
 
 import UI.room.GhestRoom;
 import game.model.Position;
-import model.piece.Piece;
+import game.model.piece.Piece;
 
 public class ChessInf implements Serializable{
 	private Position from;
