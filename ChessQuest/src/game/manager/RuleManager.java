@@ -1,4 +1,4 @@
-package game.rule;
+package game.manager;
 
 import game.model.Board;
 import game.model.Color;

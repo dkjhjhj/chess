@@ -10,8 +10,6 @@ import game.model.Move;
 import game.model.Position;
 import game.quest.Quest;
 import game.quest.QuestEvent;
-import game.quest.QuestManager;
-import game.rule.RuleManager;
 import model.piece.Bishop;
 import model.piece.King;
 import model.piece.Knight;

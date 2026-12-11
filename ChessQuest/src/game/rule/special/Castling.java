@@ -1,10 +1,10 @@
 package game.rule.special;
 
 import game.manager.GameManager;
+import game.manager.RuleManager;
 import game.model.Board;
 import game.model.Color;
 import game.model.Position;
-import game.rule.RuleManager;
 import model.piece.King;
 import model.piece.Piece;
 import model.piece.Rook;
