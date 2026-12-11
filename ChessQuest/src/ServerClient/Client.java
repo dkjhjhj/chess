@@ -132,13 +132,15 @@ public class Client {
 			while ((data = (ChessInf) in.readObject()) != null) {
 				//System.out.println(chessInf.getFrom() + " "+ chessInf.getTo().getCol());
 				if(data.getFrom() == null) {
-					//setFrame(data.getGhestRoom());
+					ghestroom = new GhestRoom(this);
+					setFrame(ghestroom);
+					ghestroom.setData(data);
+					ghestroom.printDisplay(data.getId());
 				}
 				else {
 					ui.getGame().handleRemoteMove(data);
 					ui.refresh();
 				}
-				
 			}
 
 		} catch (IOException e){
