@@ -292,7 +292,7 @@ public class GameManager {
 		return questManager.getQuests(color);
 	}
 	
-	public void name() {
-		
+	public int getScore(Color color) {
+		return scores.get(color);
 	}
 }
