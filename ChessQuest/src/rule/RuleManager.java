@@ -43,7 +43,6 @@ public class RuleManager {
 		return isSafe;
 	}
 	
-	
 	public static boolean hasAnyLegalMove(Board board, Color color) {
 		for (int row = 0; row < 8; row++) {
 			for (int col = 0; col < 8; col++) {
@@ -76,4 +75,9 @@ public class RuleManager {
 		return !isKingInCheck(board, king)
 				&& !hasAnyLegalMove(board, color);
 	}
+	
+	public static void name() {
+		
+	}
+	
 }

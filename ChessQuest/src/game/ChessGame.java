@@ -81,6 +81,10 @@ public class ChessGame {
 	}
 	
 	private void changeTurn() {
+		if(currentTurn == Color.BOTH) {
+			return;
+		}
+		
 		currentTurn = (currentTurn == Color.WHITE) ? Color.BLACK : Color.WHITE;
 	}
 	
@@ -133,7 +137,6 @@ public class ChessGame {
 		
 		return event;
 	}
-	
 	
 	public Color getCurrentTurn() {
 		return currentTurn;
