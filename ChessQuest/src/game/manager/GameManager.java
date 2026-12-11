@@ -17,7 +17,6 @@ import game.model.piece.PieceType;
 import game.model.piece.Queen;
 import game.model.piece.Rook;
 import game.quest.Quest;
-import game.quest.QuestEvent;
 
 public class GameManager {
 	public static final int BOARD_WIDTH = 8;
@@ -33,7 +32,7 @@ public class GameManager {
 	private boolean gameOver = false;
 	
 	public GameManager() {
-		questManager = new QuestManager();
+		questManager = new QuestManager(this);
 		drawManager = new DrawManager(this);
 		
 		board = new Board();
@@ -128,17 +127,6 @@ public class GameManager {
 		}
 	}
 	
-	private QuestEvent toQuestEvent(Move move) {
-		Piece piece = getPiece(move.getTo());
-		
-		QuestEvent event = new QuestEvent(piece);
-		event.setCapturedPiece(move.getCapturedPiece());
-		event.setPromotionType(move.getPromotionType());
-		event.setCastlingDirection(move.getCastlingDirection());
-		
-		return event;
-	}
-	
 	public Color getCurrentTurn() {
 		return currentTurn;
 	}
@@ -231,8 +219,7 @@ public class GameManager {
 		}
 		
 		Move move = board.getMove();
-		QuestEvent event = toQuestEvent(move);
-		questManager.updateQuests(event, currentTurn);
+		questManager.updateQuests(move, currentTurn);
 		drawManager.checkDraw(move);
 		
 		finishTurn();
