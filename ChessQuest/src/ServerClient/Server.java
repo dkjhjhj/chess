@@ -202,6 +202,7 @@ public class Server {
 			}
 		}
 		private void broadcasting(ChessInf data) {
+			String roomname=null;
 			if(data.getFrom() != null) {
 				for(int i=0;i<users.size();i++) {
 					printDisplay("(" + data.getFrom().getRow() + ", " + data.getFrom().getCol()+") -> ("+ data.getTo().getRow() + ", " + data.getTo().getCol()+")");
@@ -209,17 +210,16 @@ public class Server {
 				}
 			}
 			if(data.getId() != null) {
-				clientinf.add(new ClientInf(this ,data.getCode()));
-				id.add(data.getId());
-				code.add(data.getCode());
-				//ghestroom.add(data.getGhestRoom());
+				clientinf.add(new ClientInf(this ,data.getCode(), data.getRoomname()));
 			}
 			for(int i=0;i<users.size();i++) {
-				if(clientinf.get(i).getCode() == data.getCode()) {
-					//data.setGhestRoom(ghestroom.get(i));
+				if(clientinf.get(i).getRoomname()!=null) {
+					roomname = clientinf.get(i).getRoomname();
+				}
+				if(clientinf.get(i).getCode().equals(data.getCode())) {
+					data.setRoomname(roomname);
 					users.get(i).sendMessage(data);
 				}
-				
 			}
 		}
 		

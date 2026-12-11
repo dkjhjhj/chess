@@ -11,22 +11,23 @@ public class ChessInf implements Serializable{
 	private Position to;
 	private String id;
 	private String code;
-	private GhestRoom ghestroom;
-	public ChessInf(Position from, Position to, String id, String code) {
+	private String roomname;
+	public ChessInf(Position from, Position to, String id, String code, String roomname) {
 		this.id = id;
 		this.code=code;
 		this.from = from;
 		this.to = to;
-		//this.ghestroom=ghestroom;
+		this.roomname=roomname;
 	}
-	public void setGhestRoom(GhestRoom ghestroom) {
-		this.ghestroom = ghestroom;
-	}
+
 	public String getId() {
 		return id;
 	}
 	public String getCode() {
 		return code;
+	}
+	public String getRoomname() {
+		return roomname;
 	}
 	public Position getFrom() {
 		return from;
@@ -34,8 +35,9 @@ public class ChessInf implements Serializable{
 	public Position getTo() {
 		return to;
 	}
-	public GhestRoom getGhestRoom() {
-		return ghestroom;
+
+	public void setRoomname(String roomname) {
+		this.roomname=roomname;
 	}
 	
 }

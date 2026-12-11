@@ -49,6 +49,7 @@ public class GhestRoom extends JPanel{
 		b_roomcraete.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				client.setFrame(client.getGameUI());
+				client.sendMessage(new ChessInf(null,null,null,data.getCode(),data.getRoomname()));
 			}
 		});
 		b_roomcraete.setPreferredSize(new Dimension(300, 70));
@@ -63,10 +64,10 @@ public class GhestRoom extends JPanel{
 	}
 	public void setData(ChessInf data) {
 		this.data=data;
-		l_roomname.setText("방 이름 : "+data.getId());
+		l_roomname.setText("방 이름 : "+data.getRoomname());
 	}
 	public static void main(String[] args) {
-		GhestRoom a = new GhestRoom(new Client("127.0.0.2", 54321));
+		GhestRoom a = new GhestRoom(new Client("127.0.0.2", 7777));
 		JFrame frame = new JFrame("ChessGUI");
 		frame.add(a);
 		frame.setSize(700, 600);
