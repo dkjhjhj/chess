@@ -8,6 +8,7 @@ public class Rook extends SlidingPiece {
 	
 	public Rook(Color color, Position position) {
 		super(color, position);
+		score = 5;
 	}
 	
 	@Override
