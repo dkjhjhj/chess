@@ -21,6 +21,7 @@ public class Knight extends Piece{
 	
 	public Knight(Color color, Position position) {
 		super(color, position);
+		score = 3;
 	}
 	
 	@Override

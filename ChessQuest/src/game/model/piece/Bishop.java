@@ -6,6 +6,7 @@ import game.model.Position;
 public class Bishop extends SlidingPiece {
 	public Bishop(Color color, Position position) {
 		super(color, position);
+		score = 3;
 	}
 	
 	@Override

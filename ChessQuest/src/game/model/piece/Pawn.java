@@ -10,6 +10,7 @@ import game.model.Position;
 public class Pawn extends Piece {	
 	public Pawn(Color color, Position position) {
 		super(color, position);
+		score = 1;
 	}
 	
 	@Override
