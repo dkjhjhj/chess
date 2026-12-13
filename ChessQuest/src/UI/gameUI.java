@@ -6,10 +6,11 @@ import javax.swing.*;
 import ServerClient.ChessInf;
 import ServerClient.Client;
 import game.*;
-import model.Color;
+import game.model.Color;
+import game.manager.GameManager;
 
 public class gameUI extends JPanel{
-	private ChessGame game;
+	private GameManager game;
 	private ChessPanel chessPanel;
 	private StatusPanel statusPanel;
 	private Client client;
@@ -20,7 +21,7 @@ public class gameUI extends JPanel{
 		buildGUI();
 	}
 	public void buildGUI() {
-		game = new ChessGame();
+		game = new GameManager();
 		setLayout(new BorderLayout());
 		chessPanel = new ChessPanel(this);
 		statusPanel = new StatusPanel(this);
@@ -28,7 +29,7 @@ public class gameUI extends JPanel{
 		add(statusPanel, BorderLayout.EAST);
 		refresh();
 	}
-	public ChessGame getGame() {
+	public GameManager getGame() {
 		return game;
 	}
 	public void refresh() {
@@ -41,7 +42,7 @@ public class gameUI extends JPanel{
 		refresh();
 	}
 	public void reset() {
-		game = new ChessGame();
+		game = new GameManager();
 		chessPanel.clearSelection();
 		refresh();
 	}

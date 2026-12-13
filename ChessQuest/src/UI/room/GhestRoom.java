@@ -5,7 +5,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 import javax.swing.*;
-import model.Color;
+import game.model.Color;
 import ServerClient.ChessInf;
 import ServerClient.Client;
 import UI.gameUI;

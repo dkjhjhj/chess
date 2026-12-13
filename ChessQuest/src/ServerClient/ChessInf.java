@@ -3,9 +3,12 @@ package ServerClient;
 import java.io.Serializable;
 import java.util.Vector;
 
-import model.Position;
-import model.piece.Piece;
-import model.Color;
+import game.model.Position;
+import game.model.piece.Piece;
+import game.model.Color;
+import UI.room.GhestRoom;
+import game.model.Position;
+import game.model.piece.Piece;
 
 public class ChessInf implements Serializable{
 	private Position from;

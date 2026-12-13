@@ -4,8 +4,9 @@ import javax.swing.*;
 
 import ServerClient.ChessInf;
 import ServerClient.Client;
-import model.Position;
-import model.piece.PieceType;
+import game.model.Position;
+import game.model.piece.PieceType;
+import game.model.piece.PieceType;
 
 import java.awt.*;
 import java.awt.event.ActionEvent;

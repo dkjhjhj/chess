@@ -3,7 +3,7 @@ package UI;
 import java.awt.event.*;
 import javax.swing.*;
 
-import model.Color;
+import game.model.Color;
 
 public class StatusPanel extends JPanel {
 	private gameUI ui;
@@ -33,6 +33,6 @@ public class StatusPanel extends JPanel {
 	}
 	public void updateStatus() {
 		Color turn = ui.getGame().getCurrentTurn();
-		statusLabel.setText((turn == model.Color.WHITE ? "백" : "흑") + "의 차례");
+		statusLabel.setText((turn == game.model.Color.WHITE ? "백" : "흑") + "의 차례");
 	}
 }

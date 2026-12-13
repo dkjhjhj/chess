@@ -11,8 +11,8 @@ import UI.gameUI;
 import UI.room.GhestRoom;
 import UI.room.RoomUI;
 import UI.start.*;
-import model.piece.Pawn;
-import model.piece.PieceType;
+import game.model.piece.Pawn;
+import game.model.piece.PieceType;
 
 import java.io.*;
 import java.io.BufferedOutputStream;
@@ -29,7 +29,7 @@ import java.net.InetAddress;
 import java.net.Socket;
 import java.net.UnknownHostException;
 import java.util.ArrayList;
-import model.Color;
+import game.model.Color;
 
 //2271103 박성민
 public class Client {

@@ -9,7 +9,7 @@ import javax.swing.*;
 import ServerClient.ChessInf;
 import ServerClient.Client;
 import UI.gameUI;
-import model.Color;
+import game.model.Color;
 
 public class RoomCreate extends JPanel{
 	private JButton b_roomcraete;
