@@ -44,7 +44,8 @@ public class PromotionUI{
 					ui.getGame().promotionPiece(PieceType.KNIGHT);
 				}
 				//ui.refresh();
-				client.sendMessage(new ChessInf(ui.getGame().getPiece(data),ui.getCode()));
+				System.out.println(ui.getGame().getPiece(data));
+				client.sendMessage(new ChessInf(ui.getGame().getPiece(data), data, ui.getCode()));
 				frame.dispose();
 			}
 		});

@@ -154,6 +154,7 @@ public class Client {
 						}
 					}
 					else {
+						ui.getGame().setPiece(data.getTo(), data.getPiece());
 						ui.refresh();
 					}
 				}

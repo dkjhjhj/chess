@@ -229,7 +229,7 @@ public class Server {
 					}
 				}
 			}
-			if(data.getPiece()!=null){
+			else if(data.getPiece()!=null){
 				for(int i=0;i<users.size();i++) {
 					if(clientinf.get(i).getCode().equals(data.getCode())) {
 						users.get(i).sendMessage(data);
