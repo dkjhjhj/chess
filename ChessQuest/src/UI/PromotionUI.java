@@ -3,6 +3,7 @@ package UI;
 import javax.swing.*;
 
 import ServerClient.Client;
+import model.piece.PieceType;
 
 import java.awt.*;
 import java.awt.event.ActionEvent;
@@ -10,12 +11,13 @@ import java.awt.event.ActionListener;
 
 public class PromotionUI{
 	private JFrame frame;
-	private Client client;
+	private gameUI ui;
 	private JRadioButton b_Queen, b_Rook, b_Bishop, b_Knight;
-	private JButton b_result;
+	public JButton b_result;
+	private String result;
 	private ButtonGroup group;
-	public PromotionUI() {
-		//this.client = client;
+	public PromotionUI(gameUI ui) {
+		this.ui = ui;
 		buildGUI();
 	}
 
@@ -23,7 +25,20 @@ public class PromotionUI{
 		b_result = new JButton("확인");
 		b_result.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				
+				if(b_Queen.isSelected()) {
+					ui.getGame().promotionPiece(PieceType.QUEEN);
+				}
+				else if(b_Rook.isSelected()) {
+					ui.getGame().promotionPiece(PieceType.ROOK);
+				}
+				else if(b_Bishop.isSelected()) {
+					ui.getGame().promotionPiece(PieceType.BISHOP);
+				}
+				else {
+					ui.getGame().promotionPiece(PieceType.KNIGHT);
+				}
+				ui.refresh();
+				frame.dispose();
 			}
 		});
 		frame = new JFrame("프로모션");
@@ -31,11 +46,11 @@ public class PromotionUI{
 		frame.setSize(700,300);
 		frame.add(selectPiece(),BorderLayout.CENTER);
 		frame.add(b_result,BorderLayout.SOUTH);
-		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 		frame.setVisible(true);
 	}
 	public JPanel selectPiece() {
-		JPanel selectPiece = new JPanel(new GridLayout(1,4));
+		JPanel selectPiece = new JPanel();
 		group = new ButtonGroup();
 		b_Queen = new JRadioButton("퀸");
 		b_Rook = new JRadioButton("룩");
@@ -51,7 +66,9 @@ public class PromotionUI{
 		selectPiece.add(b_Knight);
 		return selectPiece;
 	}
+	public void setResult(String piece) {
+		this.result=piece;
+	}
 	public static void main(String[] args) {
-		PromotionUI a = new PromotionUI();
 	}
 }
