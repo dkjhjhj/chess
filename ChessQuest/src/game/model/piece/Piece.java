@@ -1,5 +1,6 @@
 package game.model.piece;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -8,7 +9,9 @@ import game.model.Board;
 import game.model.Color;
 import game.model.Position;
 
-public abstract class Piece {
+public abstract class Piece implements Serializable {
+	private static final long serialVersionUID = 1L;
+	
 	protected Color color;
 	protected Position position;
 	protected int score;
