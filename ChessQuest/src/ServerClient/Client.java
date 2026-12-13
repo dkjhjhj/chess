@@ -155,6 +155,7 @@ public class Client {
 					}
 					else {
 						ui.getGame().setPiece(data.getTo(), data.getPiece());
+						ui.getGame().finishTurn(); // 임시방편
 						ui.refresh();
 					}
 				}

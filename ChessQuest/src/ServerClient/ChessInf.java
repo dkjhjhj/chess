@@ -28,7 +28,7 @@ public class ChessInf implements Serializable{
 		this.ids = ids;
 		this.myColor=color;
 	}
-	public ChessInf(Piece piece, Position to,String code) {
+	public ChessInf(Piece piece, Position to, String code) {
 		this.piece=piece;
 		this.code=code;
 		this.to=to;
