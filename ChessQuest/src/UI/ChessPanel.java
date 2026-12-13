@@ -47,8 +47,7 @@ public class ChessPanel extends JPanel {
 		client = ui.getClient();
 		if(selected != null && game.getPossibleMoves(selected).contains(new Position(r, c))) {
 			client.sendMessage(data);
-			System.out.println(game.getPiece(selected));
-			
+			//System.out.println(game.getPiece(selected));
 		}
 		selected = game.getSelectPosition();
 		ui.refresh();

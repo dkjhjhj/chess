@@ -151,7 +151,7 @@ public class Client {
 	}
 
 	public static void main(String[] args) {
-		String serverAddress = "127.0.0.2";
+		String serverAddress = "127.30.1.30";
 		int serverPort = 7777;
 		Client a = new Client(serverAddress, serverPort);
 	}
