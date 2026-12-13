@@ -6,6 +6,7 @@ import javax.swing.*;
 import ServerClient.ChessInf;
 import ServerClient.Client;
 import game.*;
+import model.Color;
 
 public class gameUI extends JPanel{
 	private ChessGame game;
@@ -53,5 +54,11 @@ public class gameUI extends JPanel{
 	public Client getClient() {
 		return client;
 	}
-
+	public Color getMyColor() {
+		return client.getMyColor();
+	}
+	public String getCode() {
+		return client.getCode();
+	}
+	
 }

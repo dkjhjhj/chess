@@ -2,7 +2,9 @@ package UI;
 
 import javax.swing.*;
 
+import ServerClient.ChessInf;
 import ServerClient.Client;
+import model.Position;
 import model.piece.PieceType;
 
 import java.awt.*;
@@ -14,10 +16,13 @@ public class PromotionUI{
 	private gameUI ui;
 	private JRadioButton b_Queen, b_Rook, b_Bishop, b_Knight;
 	public JButton b_result;
-	private String result;
+	private Client client;
 	private ButtonGroup group;
-	public PromotionUI(gameUI ui) {
-		this.ui = ui;
+	private Position data;
+	public PromotionUI(Client client, Position data) {
+		this.client = client;
+		this.data = data;
+		ui = client.getGameUI();
 		buildGUI();
 	}
 
@@ -37,7 +42,8 @@ public class PromotionUI{
 				else {
 					ui.getGame().promotionPiece(PieceType.KNIGHT);
 				}
-				ui.refresh();
+				//ui.refresh();
+				client.sendMessage(new ChessInf(ui.getGame().getPiece(data),ui.getCode()));
 				frame.dispose();
 			}
 		});
@@ -65,9 +71,6 @@ public class PromotionUI{
 		selectPiece.add(b_Bishop);
 		selectPiece.add(b_Knight);
 		return selectPiece;
-	}
-	public void setResult(String piece) {
-		this.result=piece;
 	}
 	public static void main(String[] args) {
 	}

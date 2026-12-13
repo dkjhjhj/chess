@@ -3,9 +3,9 @@ package ServerClient;
 import java.io.Serializable;
 import java.util.Vector;
 
-import UI.room.GhestRoom;
 import model.Position;
 import model.piece.Piece;
+import model.Color;
 
 public class ChessInf implements Serializable{
 	private Position from;
@@ -14,13 +14,20 @@ public class ChessInf implements Serializable{
 	private String code;
 	private String roomname;
 	private Vector<String> ids;
-	public ChessInf(Position from, Position to, String id, String code, String roomname, Vector<String> ids) {
+	private Color myColor;
+	private Piece piece;
+	public ChessInf(Color color, Position from, Position to, String id, String code, String roomname, Vector<String> ids) {
 		this.id = id;
 		this.code=code;
 		this.from = from;
 		this.to = to;
 		this.roomname=roomname;
 		this.ids = ids;
+		this.myColor=color;
+	}
+	public ChessInf(Piece piece, String code) {
+		this.piece=piece;
+		this.code=code;
 	}
 
 	public String getId() {
@@ -46,6 +53,12 @@ public class ChessInf implements Serializable{
 	}
 	public Vector<String> getIds(){
 		return ids;
+	}
+	public Color getMyColor(){
+		return myColor;
+	}
+	public Piece getPiece() {
+		return piece;
 	}
 	
 }

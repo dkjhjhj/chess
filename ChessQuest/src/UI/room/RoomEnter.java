@@ -9,6 +9,7 @@ import javax.swing.*;
 import ServerClient.ChessInf;
 import ServerClient.Client;
 import UI.gameUI;
+import model.Color;
 
 public class RoomEnter extends JPanel{
 	private JButton b_roomcraete;
@@ -55,8 +56,7 @@ public class RoomEnter extends JPanel{
 		b_roomcraete = new JButton("입장하기");
 		b_roomcraete.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				data = new ChessInf(null,null,t_user.getText(),t_code.getText(),null,null);
-				//client.connectToServer();
+				data = new ChessInf(Color.BLACK,null,null,t_user.getText(),t_code.getText(),null,null);
 				client.sendMessage(data);
 			}
 		});

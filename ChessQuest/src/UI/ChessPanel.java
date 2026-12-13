@@ -26,12 +26,16 @@ public class ChessPanel extends JPanel {
 
 	public ChessPanel(gameUI ui) {
 		this.ui = ui;
+		buildGUI();
+	}
+	public void buildGUI() {
 		setLayout(new GridLayout(ChessGame.BOARD_HEIGHT, ChessGame.BOARD_WIDTH));
 		for(int row=0;row<ChessGame.BOARD_HEIGHT;row++) {
 			for(int col=0;col<ChessGame.BOARD_WIDTH;col++) {
 				final ChessSquare square = new ChessSquare(row, col);
 				square.addActionListener(new ActionListener() {
 					public void actionPerformed(ActionEvent e) {
+						if(ui.getMyColor() == ui.getGame().getCurrentTurn())
 						handleClick(square.getRow(), square.getCol());
 					}
 				});
@@ -43,7 +47,7 @@ public class ChessPanel extends JPanel {
 	private void handleClick(int r, int c) {
 		ChessGame game = ui.getGame();
 		game.handleBoardClick(new Position(r, c));
-		data = new ChessInf(selected, new Position(r, c), null, null,null,null);
+		data = new ChessInf(null,selected, new Position(r, c), null, ui.getCode(), null, null);
 		client = ui.getClient();
 		if(selected != null && game.getPossibleMoves(selected).contains(new Position(r, c))) {
 			client.sendMessage(data);
@@ -90,7 +94,7 @@ public class ChessPanel extends JPanel {
 		if (piece == null) {
 			return "";
 		}
-		boolean white = (piece.getColor() == model.Color.WHITE);
+		boolean white = (piece.getColor() == Color.WHITE);
 
 		if (piece instanceof King)   return white ? "♔" : "♚";
 		if (piece instanceof Queen)  return white ? "♕" : "♛";

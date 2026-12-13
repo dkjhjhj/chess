@@ -9,6 +9,7 @@ import javax.swing.*;
 import ServerClient.ChessInf;
 import ServerClient.Client;
 import UI.gameUI;
+import model.Color;
 
 public class RoomCreate extends JPanel{
 	private JButton b_roomcraete;
@@ -64,8 +65,8 @@ public class RoomCreate extends JPanel{
 		b_roomcraete = new JButton("생성하기");
 		b_roomcraete.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				ghestroom = new GhestRoom(client);
-				data = new ChessInf(null,null,t_user.getText(),t_code.getText(),t_roomname.getText(),null);
+				//ghestroom = new GhestRoom(client);
+				data = new ChessInf(Color.WHITE,null,null,t_user.getText(),t_code.getText(),t_roomname.getText(),null);
 				client.sendMessage(data);
 				//client.setGhestRoom(ghestroom);
 				//client.setFrame(ghestroom);
