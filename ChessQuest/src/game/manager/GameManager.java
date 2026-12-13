@@ -162,6 +162,10 @@ public class GameManager {
 		return board.getPiece(position);
 	}
 	
+	public void setPiece(Position position, Piece piece) {
+		board.setPiece(position, piece);
+	}
+	
 	/**
 	 * 특정 좌표에 위치한 기물의 이동가능한 좌표들을 반환한다.
 	 * 
