@@ -8,6 +8,7 @@ import javax.swing.*;
 import game.model.Color;
 import ServerClient.ChessInf;
 import ServerClient.Client;
+import UI.StatusPanel;
 import UI.gameUI;
 
 public class GhestRoom extends JPanel{
@@ -49,8 +50,8 @@ public class GhestRoom extends JPanel{
 		b_roomcraete = new JButton("게임시작");
 		b_roomcraete.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				//client.setFrame(client.getGameUI());
-				client.sendMessage(new ChessInf(data.getMyColor(),null,null,null,data.getCode(),data.getRoomname(),null));
+				client.sendMessage(new ChessInf(data.getMyColor(),null,null,null,
+						data.getCode(),data.getRoomname(),null));
 			}
 		});
 		b_roomcraete.setPreferredSize(new Dimension(300, 70));
