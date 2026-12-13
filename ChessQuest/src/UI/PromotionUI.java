@@ -3,7 +3,7 @@ package UI;
 import javax.swing.*;
 
 import ServerClient.Client;
-import model.piece.PieceType;
+import game.model.piece.PieceType;
 
 import java.awt.*;
 import java.awt.event.ActionEvent;

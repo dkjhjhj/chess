@@ -11,8 +11,8 @@ import UI.gameUI;
 import UI.room.GhestRoom;
 import UI.room.RoomUI;
 import UI.start.*;
-import model.piece.Pawn;
-import model.piece.PieceType;
+import game.model.piece.Pawn;
+import game.model.piece.PieceType;
 
 import java.io.*;
 import java.io.BufferedOutputStream;
