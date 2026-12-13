@@ -91,7 +91,7 @@ public class ChessPanel extends JPanel {
 		if (piece == null) {
 			return "";
 		}
-		boolean white = (piece.getColor() == model.Color.WHITE);
+		boolean white = (piece.getColor() == game.model.Color.WHITE);
 
 		if (piece instanceof King)   return white ? "♔" : "♚";
 		if (piece instanceof Queen)  return white ? "♕" : "♛";
