@@ -210,18 +210,20 @@ public class Server {
 					users.get(i).sendMessage(data);
 				}
 			}
-			if(data.getId() != null) {
-				clientinf.add(new ClientInf(this ,data.getCode(), data.getRoomname()));
-			}
-			for(int i=0;i<users.size();i++) {
-				if(clientinf.get(i).getRoomname()!=null) {
-					roomname = clientinf.get(i).getRoomname();
+			else {
+				if(data.getId() != null) {
+					clientinf.add(new ClientInf(this ,data.getCode(), data.getRoomname()));
 				}
-				if(clientinf.get(i).getCode().equals(data.getCode())) {
-					ids.add(clientinf.get(i).getUser().uid);
-					data.setRoomname(roomname);
-					data.setIds(ids);
-					users.get(i).sendMessage(data);
+				for(int i=0;i<users.size();i++) {
+					if(clientinf.get(i).getRoomname()!=null) {
+						roomname = clientinf.get(i).getRoomname();
+					}
+					if(clientinf.get(i).getCode().equals(data.getCode())) {
+						ids.add(clientinf.get(i).getUser().uid);
+						data.setRoomname(roomname);
+						data.setIds(ids);
+						users.get(i).sendMessage(data);
+					}
 				}
 			}
 		}

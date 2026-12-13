@@ -6,10 +6,13 @@ import java.awt.event.*;
 import javax.swing.*;
 import javax.swing.text.JTextComponent;
 
+import UI.PromotionUI;
 import UI.gameUI;
 import UI.room.GhestRoom;
 import UI.room.RoomUI;
 import UI.start.*;
+import model.piece.Pawn;
+import model.piece.PieceType;
 
 import java.io.*;
 import java.io.BufferedOutputStream;
@@ -39,6 +42,7 @@ public class Client {
 	private gameUI ui;
 	private GhestRoom ghestroom = new GhestRoom(this);
 	private int count = 0;
+	private String result;
 	
 	
 	public Client(String serverAddress, int serverPort) {
@@ -63,6 +67,9 @@ public class Client {
 	}
 	public gameUI getGameUI() {
 		return ui;
+	}
+	public void setResult(String piece) {
+		this.result=piece;
 	}
 	public void connectToServer() {
 		try {
@@ -131,6 +138,9 @@ public class Client {
 				else {
 					ui.getGame().handleRemoteMove(data);
 					ui.refresh();
+					if((data.getTo().getRow() == 0 || data.getTo().getRow() == 8)&&ui.getGame().getPiece(data.getTo())instanceof Pawn) {
+						new PromotionUI(ui);
+					}
 				}
 			}
 		} catch (IOException e){
