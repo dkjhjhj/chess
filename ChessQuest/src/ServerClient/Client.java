@@ -29,6 +29,7 @@ import java.net.InetAddress;
 import java.net.Socket;
 import java.net.UnknownHostException;
 import java.util.ArrayList;
+import game.model.Color;
 
 //2271103 박성민
 public class Client {
@@ -42,7 +43,8 @@ public class Client {
 	private gameUI ui;
 	private GhestRoom ghestroom = new GhestRoom(this);
 	private int count = 0;
-	private String result;
+	private Color myColor;
+	private String code;
 	
 	
 	public Client(String serverAddress, int serverPort) {
@@ -68,8 +70,11 @@ public class Client {
 	public gameUI getGameUI() {
 		return ui;
 	}
-	public void setResult(String piece) {
-		this.result=piece;
+	public Color getMyColor() {
+		return myColor;
+	}
+	public String getCode() {
+		return code;
 	}
 	public void connectToServer() {
 		try {
@@ -119,10 +124,13 @@ public class Client {
 			in = new ObjectInputStream(socket.getInputStream());
 			ChessInf data;
 			while ((data = (ChessInf) in.readObject()) != null) {
-				if(data.getFrom() == null||data.getTo() == null) {
-					setFrame(ghestroom);
-					ghestroom.setData(data);
+				//data.getFrom() == null||data.getTo() == null
+				if(data.getMyColor() != null) {
 					if(count == 0) {
+						setFrame(ghestroom);
+						myColor=data.getMyColor();
+						code=data.getCode();
+						ghestroom.setData(data);
 						for(int i=0;i<data.getIds().size();i++) {
 							ghestroom.printDisplay(data.getIds().get(i));
 						}
@@ -136,10 +144,17 @@ public class Client {
 					}
 				}
 				else {
-					ui.getGame().handleRemoteMove(data);
-					ui.refresh();
-					if((data.getTo().getRow() == 0 || data.getTo().getRow() == 8)&&ui.getGame().getPiece(data.getTo())instanceof Pawn) {
-						new PromotionUI(ui);
+					if(data.getFrom() != null&&data.getTo() != null) {
+						ui.getGame().handleRemoteMove(data);
+						ui.refresh();
+						if((data.getTo().getRow() == 0 || data.getTo().getRow() == 8)
+								&&ui.getGame().getPiece(data.getTo())instanceof Pawn
+								&&myColor == ui.getGame().getCurrentTurn()) {
+							new PromotionUI(Client.this, data.getTo());
+						}
+					}
+					else {
+						ui.refresh();
 					}
 				}
 			}
@@ -151,7 +166,7 @@ public class Client {
 	}
 
 	public static void main(String[] args) {
-		String serverAddress = "127.30.1.30";
+		String serverAddress = "0.0.0.0";
 		int serverPort = 7777;
 		Client a = new Client(serverAddress, serverPort);
 	}

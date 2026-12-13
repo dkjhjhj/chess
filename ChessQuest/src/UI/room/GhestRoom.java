@@ -5,7 +5,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 import javax.swing.*;
-
+import game.model.Color;
 import ServerClient.ChessInf;
 import ServerClient.Client;
 import UI.gameUI;
@@ -16,6 +16,7 @@ public class GhestRoom extends JPanel{
 	private JLabel l_user, l_roomname;
 	private Client client;
 	private ChessInf data;
+	private Color myturn;
 	
 	public GhestRoom(Client client) {
 		this.client = client;
@@ -48,8 +49,8 @@ public class GhestRoom extends JPanel{
 		b_roomcraete = new JButton("게임시작");
 		b_roomcraete.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				client.setFrame(client.getGameUI());
-				client.sendMessage(new ChessInf(null,null,null,data.getCode(),data.getRoomname(),null));
+				//client.setFrame(client.getGameUI());
+				client.sendMessage(new ChessInf(data.getMyColor(),null,null,null,data.getCode(),data.getRoomname(),null));
 			}
 		});
 		b_roomcraete.setPreferredSize(new Dimension(300, 70));
@@ -65,6 +66,9 @@ public class GhestRoom extends JPanel{
 	public void setData(ChessInf data) {
 		this.data=data;
 		l_roomname.setText("방 이름 : "+data.getRoomname());
+	}
+	public void setMyTurn(Color color) {
+		this.myturn = color;
 	}
 	public static void main(String[] args) {
 		GhestRoom a = new GhestRoom(new Client("127.0.0.2", 7777));

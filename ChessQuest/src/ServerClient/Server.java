@@ -204,17 +204,20 @@ public class Server {
 		private void broadcasting(ChessInf data) {
 			String roomname=null;
 			uid=data.getId();
-			if(data.getFrom() != null) {
+			if(data.getFrom() != null&&data.getTo() != null) {
 				for(int i=0;i<users.size();i++) {
-					printDisplay("(" + data.getFrom().getRow() + ", " + data.getFrom().getCol()+") -> ("+ data.getTo().getRow() + ", " + data.getTo().getCol()+")");
-					users.get(i).sendMessage(data);
+					if(clientinf.get(i).getCode().equals(data.getCode())) {
+						printDisplay("(" + data.getFrom().getRow() + ", " + data.getFrom().getCol()+") "
+								+ "-> ("+ data.getTo().getRow() + ", " + data.getTo().getCol()+")");
+						users.get(i).sendMessage(data);
+					}
 				}
 			}
-			else {
+			else if(data.getFrom() == null&&data.getMyColor()!=null){
 				if(data.getId() != null) {
 					clientinf.add(new ClientInf(this ,data.getCode(), data.getRoomname()));
 				}
-				for(int i=0;i<users.size();i++) {
+				for(int i=0;i<clientinf.size();i++) {
 					if(clientinf.get(i).getRoomname()!=null) {
 						roomname = clientinf.get(i).getRoomname();
 					}
@@ -222,6 +225,13 @@ public class Server {
 						ids.add(clientinf.get(i).getUser().uid);
 						data.setRoomname(roomname);
 						data.setIds(ids);
+						users.get(i).sendMessage(data);
+					}
+				}
+			}
+			if(data.getPiece()!=null){
+				for(int i=0;i<users.size();i++) {
+					if(clientinf.get(i).getCode().equals(data.getCode())) {
 						users.get(i).sendMessage(data);
 					}
 				}
