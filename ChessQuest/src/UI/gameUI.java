@@ -1,6 +1,8 @@
 package UI;
 
 import java.awt.*;
+import java.util.List;
+
 import javax.swing.*;
 
 import ServerClient.ChessInf;
@@ -8,6 +10,7 @@ import ServerClient.Client;
 import UI.room.GhestRoom;
 import game.*;
 import game.model.Color;
+import game.quest.Quest;
 import game.manager.GameManager;
 
 public class gameUI extends JPanel{
@@ -16,6 +19,7 @@ public class gameUI extends JPanel{
 	private StatusPanel statusPanel;
 	private Client client;
 	private ChessInf data;
+	private List<Quest> quests;
 
 	public gameUI(Client client) {
 		this.client = client;
@@ -30,7 +34,7 @@ public class gameUI extends JPanel{
 		add(statusPanel, BorderLayout.EAST);
 		refresh();
 	}
-	public void setGame(GameManager game) {
+	public void setGameManager(GameManager game) {
 		this.game=game;
 	}
 	public GameManager getGame() {
@@ -65,7 +69,10 @@ public class gameUI extends JPanel{
 	public String getCode() {
 		return client.getCode();
 	}
-	public void setStatusPanel(StatusPanel statusPanel) {
-		this.statusPanel = statusPanel;
+	public void setQuests(List<Quest> quests) {
+		this.quests=quests;
+	}
+	public List<Quest> getQuests(){
+		return quests;
 	}
 }

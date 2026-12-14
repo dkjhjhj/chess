@@ -43,7 +43,7 @@ public class Client {
 	private ObjectInputStream in;
 	private Thread receiveThread;
 	private gameUI ui;
-	private GhestRoom ghestroom = new GhestRoom(this);
+	private GhestRoom ghestroom;
 	private int count = 0;
 	private Color myColor;
 	private String code;
@@ -107,6 +107,8 @@ public class Client {
 	}
 	public void disconnect() {
 		try {
+			//서버 유저 백터 삭제 만들기
+			sendMessage(new ChessInf(null,null,null));
 			receiveThread = null;
 			socket.close();
 		} catch (IOException e){
@@ -118,6 +120,14 @@ public class Client {
 	public void sendMessage(ChessInf data) {
 		try {
 			ChessInf chessInf = data;
+			if(chessInf.getMyColor()!=null&&chessInf.getId()!=null&&chessInf.getCode()!=null) {
+				if(chessInf.getRoomname()!=null) {
+					ghestroom = new GhestRoom(this, 1);
+				}
+				else {
+					ghestroom = new GhestRoom(this, 0);
+				}
+			}
 			out.writeObject(chessInf);
 			out.flush();
 		} catch (IOException e){
@@ -133,30 +143,27 @@ public class Client {
 			in = new ObjectInputStream(socket.getInputStream());
 			ChessInf data;
 			while ((data = (ChessInf) in.readObject()) != null) {
-				//data.getFrom() == null||data.getTo() == null
 				if(data.getMyColor() != null) {
 					if(count == 0) {
 						setFrame(ghestroom);
 						myColor=data.getMyColor();
 						code=data.getCode();
-						ghestroom.setData(data);
+						ghestroom.setDataInf(data);
 						for(int i=0;i<data.getIds().size();i++) {
 							ghestroom.printDisplay(data.getIds().get(i));
 						}
 						count++;
 					}
-					else {
-					ghestroom.printDisplay(data.getId());
+					else if(count == 1){
+						ghestroom.printDisplay(data.getId());
 					}
 					if(data.getId() == null) {
+						count = 2;
+						//ui.setQuests(data.getQuests());
 						setFrame(ui);
 					}
 				}
 				else {
-					if(data.getStatusPanel() != null) {
-						setStatusPanel(statusPanel);
-						ui.setStatusPanel(statusPanel);
-					}
 					if(data.getFrom() != null&&data.getTo() != null) {
 						ui.getGame().handleRemoteMove(data);
 						ui.refresh();
@@ -166,13 +173,18 @@ public class Client {
 							new PromotionUI(Client.this, data.getTo());
 						}
 					}
-					else {
+					else if(data.getPiece() != null){
 						ui.getGame().setPiece(data.getTo(), data.getPiece());
 						ui.getGame().finishTurn(); // 임시방편
 						ui.refresh();
 					}
+					else {
+						
+					}
 				}
 			}
+			
+			
 		} catch (IOException e){
 			
 		}catch (ClassNotFoundException e) {

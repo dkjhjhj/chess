@@ -1,10 +1,13 @@
 package ServerClient;
 
 import java.io.Serializable;
+import java.util.List;
 import java.util.Vector;
 
 import game.model.Position;
 import game.model.piece.Piece;
+import game.quest.Quest;
+import game.manager.GameManager;
 import game.model.Color;
 import UI.StatusPanel;
 import UI.room.GhestRoom;
@@ -20,8 +23,9 @@ public class ChessInf implements Serializable{
 	private Vector<String> ids;
 	private Color myColor;
 	private Piece piece;
-	private StatusPanel statusPanel;
-	public ChessInf(Color color, Position from, Position to, String id, String code, String roomname, Vector<String> ids) {
+	private List<Quest> quests;
+	public ChessInf(Color color, Position from, Position to, String id, String code, String roomname, 
+			Vector<String> ids) {
 		this.id = id;
 		this.code=code;
 		this.from = from;
@@ -35,10 +39,15 @@ public class ChessInf implements Serializable{
 		this.code=code;
 		this.to=to;
 	}
-	public ChessInf(StatusPanel statusPanel) {
-		this.statusPanel=statusPanel;
-	}
 
+	public ChessInf(String id, String code) {
+		this.id = id;
+		this.code=code;
+	}
+	public ChessInf(List<Quest> quests, String code) {
+		this.quests=quests;
+		this.code=code;
+	} 
 	public String getId() {
 		return id;
 	}
@@ -69,8 +78,10 @@ public class ChessInf implements Serializable{
 	public Piece getPiece() {
 		return piece;
 	}
-	public StatusPanel getStatusPanel() {
-		return statusPanel;
+	public void setQuests(List<Quest> quests) {
+		this.quests=quests;
 	}
-	
+	public List<Quest> getQuests(){
+		return quests;
+	}
 }
