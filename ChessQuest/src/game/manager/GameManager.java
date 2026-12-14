@@ -296,7 +296,11 @@ public class GameManager {
 	public List<Quest> getQuests(Color color) {
 		return questManager.getQuests(color);
 	}
-	
+	//
+	public void setQuests(List<Quest> quests, Color color) {
+		questManager.setQuests(quests, color);
+	}
+	//
 	public int getScore(Color color) {
 		return scores.get(color);
 	}

@@ -24,6 +24,7 @@ public class ChessInf implements Serializable{
 	private Color myColor;
 	private Piece piece;
 	private List<Quest> quests;
+	private boolean b = false;
 	public ChessInf(Color color, Position from, Position to, String id, String code, String roomname, 
 			Vector<String> ids) {
 		this.id = id;
@@ -44,10 +45,15 @@ public class ChessInf implements Serializable{
 		this.id = id;
 		this.code=code;
 	}
-	public ChessInf(List<Quest> quests, String code) {
+	public ChessInf(Color color, List<Quest> quests, String code, boolean b) {
 		this.quests=quests;
 		this.code=code;
-	} 
+		this.myColor=color;
+		this.b=b;
+	}
+	public boolean getBool() {
+		return b;
+	}
 	public String getId() {
 		return id;
 	}

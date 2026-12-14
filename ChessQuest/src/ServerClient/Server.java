@@ -216,10 +216,9 @@ public class Server {
 					}
 				}
 			}
-			else if(data.getFrom() == null&&data.getMyColor()!=null){
+			else if(data.getMyColor()!=null){
 				if(data.getId() != null) {
 					clientinf.add(new ClientInf(this ,data.getCode(), data.getRoomname()));
-					System.out.println(clientinf.size());
 				}
 				for(int i=0;i<clientinf.size();i++) {
 					for(int j=0;j<clientinf.size();j++) {
@@ -233,6 +232,11 @@ public class Server {
 						data.setRoomname(clientinf.get(i).getRoomname());
 						data.setIds(ids);
 						users.get(i).sendMessage(data);
+					}
+					if(data.getId() == null) {
+						if(clientinf.get(i).getCode().equals(data.getCode())) {
+							users.get(i).sendMessage(data);
+						}
 					}
 				}
 				ids.removeAllElements();

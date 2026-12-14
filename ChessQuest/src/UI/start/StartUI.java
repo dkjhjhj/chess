@@ -17,17 +17,17 @@ public class StartUI extends JPanel{
 		buildGUI();
 	}
 	public void buildGUI() {
-		setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
+		setLayout(new BoxLayout(this, BoxLayout.Y_AXIS)); //박스레이아웃에 대한 코드 외부검색
 		add(titlePanel());
-		add(Box.createVerticalStrut(10));
+		add(Box.createVerticalStrut(10)); // 간격추가
 		add(startPanel());
 		add(Box.createVerticalStrut(10));
 		add(exitPanel());
 	}
 	public JPanel titlePanel() {
 		JPanel titlePanel = new JPanel();
-		titlePanel.setPreferredSize(new Dimension(500, 300));
-		titlePanel.setMaximumSize(new Dimension(500, 300));
+		titlePanel.setPreferredSize(new Dimension(500, 300));//패널의 넓이
+		titlePanel.setMaximumSize(new Dimension(500, 300));//패널의 최대 넓이
 		titlePanel.setLayout(new BorderLayout());
 		title.setHorizontalAlignment(0);
 		title.setFont(new Font(null, Font.BOLD, 36));

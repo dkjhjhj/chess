@@ -117,6 +117,15 @@ public class QuestManager {
 			return null;
 		}
 	}
-	
+	//
+	public void setQuests(List<Quest> quests, Color color) {
+		switch(color) {
+		case Color.WHITE:
+			this.whiteQuests = quests;
+		case Color.BLACK:
+			this.blackQuests = quests;
+		}
+	}
+	//
 	// TODO: 얕은 복사 구현
 }
