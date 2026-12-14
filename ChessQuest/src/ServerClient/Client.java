@@ -6,7 +6,9 @@ import java.awt.event.*;
 import javax.swing.*;
 import javax.swing.text.JTextComponent;
 
+import UI.GameSet;
 import UI.PromotionUI;
+import UI.StatusPanel;
 import UI.gameUI;
 import UI.room.GhestRoom;
 import UI.room.RoomUI;
@@ -45,6 +47,7 @@ public class Client {
 	private int count = 0;
 	private Color myColor;
 	private String code;
+	private StatusPanel statusPanel;
 	
 	
 	public Client(String serverAddress, int serverPort) {
@@ -53,7 +56,7 @@ public class Client {
 		
 		frame = new JFrame("기본 화면");
 		frame.add(new UI.start.StartUI(this));
-		frame.setSize(700,600);
+		frame.setSize(800,600);
 		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		frame.setVisible(true);
 		
@@ -75,6 +78,12 @@ public class Client {
 	}
 	public String getCode() {
 		return code;
+	}
+	public StatusPanel getStatusPanel() {
+		return statusPanel;
+	}
+	public void setStatusPanel(StatusPanel statusPanel) {
+		this.statusPanel=statusPanel;
 	}
 	public void connectToServer() {
 		try {
@@ -144,6 +153,10 @@ public class Client {
 					}
 				}
 				else {
+					if(data.getStatusPanel() != null) {
+						setStatusPanel(statusPanel);
+						ui.setStatusPanel(statusPanel);
+					}
 					if(data.getFrom() != null&&data.getTo() != null) {
 						ui.getGame().handleRemoteMove(data);
 						ui.refresh();
@@ -155,6 +168,7 @@ public class Client {
 					}
 					else {
 						ui.getGame().setPiece(data.getTo(), data.getPiece());
+						ui.getGame().finishTurn(); // 임시방편
 						ui.refresh();
 					}
 				}

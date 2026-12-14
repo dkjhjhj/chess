@@ -96,7 +96,7 @@ public class GameManager {
 		currentTurn = (currentTurn == Color.WHITE) ? Color.BLACK : Color.WHITE;
 	}
 	
-	private void finishTurn() {
+	public void finishTurn() { // 임시방편
 		changeTurn();
 		
 		if (RuleManager.isCheckmate(board, currentTurn)) {
@@ -263,7 +263,7 @@ public class GameManager {
 		board.promote(pendingPromotion, type);
 		pendingPromotion = null;
 		
-		finishTurn();
+		//finishTurn(); // 임시방편
 	}
 	
 	/**

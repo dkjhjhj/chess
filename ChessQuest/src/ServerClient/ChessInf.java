@@ -6,6 +6,7 @@ import java.util.Vector;
 import game.model.Position;
 import game.model.piece.Piece;
 import game.model.Color;
+import UI.StatusPanel;
 import UI.room.GhestRoom;
 import game.model.Position;
 import game.model.piece.Piece;
@@ -19,6 +20,7 @@ public class ChessInf implements Serializable{
 	private Vector<String> ids;
 	private Color myColor;
 	private Piece piece;
+	private StatusPanel statusPanel;
 	public ChessInf(Color color, Position from, Position to, String id, String code, String roomname, Vector<String> ids) {
 		this.id = id;
 		this.code=code;
@@ -28,10 +30,13 @@ public class ChessInf implements Serializable{
 		this.ids = ids;
 		this.myColor=color;
 	}
-	public ChessInf(Piece piece, Position to,String code) {
+	public ChessInf(Piece piece, Position to, String code) {
 		this.piece=piece;
 		this.code=code;
 		this.to=to;
+	}
+	public ChessInf(StatusPanel statusPanel) {
+		this.statusPanel=statusPanel;
 	}
 
 	public String getId() {
@@ -63,6 +68,9 @@ public class ChessInf implements Serializable{
 	}
 	public Piece getPiece() {
 		return piece;
+	}
+	public StatusPanel getStatusPanel() {
+		return statusPanel;
 	}
 	
 }
