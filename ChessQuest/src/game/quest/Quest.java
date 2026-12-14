@@ -1,9 +1,12 @@
 package game.quest;
 
+import java.io.Serializable;
+
 import game.model.Color;
 import game.model.piece.Piece;
 
-public abstract class Quest {
+public abstract class Quest  implements Serializable {
+	private static final long serialVersionUID = 1L;
 	protected String title;
 	protected String description;
 	protected Color color;

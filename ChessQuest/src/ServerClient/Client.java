@@ -47,7 +47,6 @@ public class Client {
 	private int count = 0;
 	private Color myColor;
 	private String code;
-	private StatusPanel statusPanel;
 	
 	
 	public Client(String serverAddress, int serverPort) {
@@ -79,12 +78,6 @@ public class Client {
 	public String getCode() {
 		return code;
 	}
-	public StatusPanel getStatusPanel() {
-		return statusPanel;
-	}
-	public void setStatusPanel(StatusPanel statusPanel) {
-		this.statusPanel=statusPanel;
-	}
 	public void connectToServer() {
 		try {
 			ui = new gameUI(Client.this);
@@ -108,7 +101,7 @@ public class Client {
 	public void disconnect() {
 		try {
 			//서버 유저 백터 삭제 만들기
-			sendMessage(new ChessInf(null,null,null));
+			sendMessage(new ChessInf(null,null));
 			receiveThread = null;
 			socket.close();
 		} catch (IOException e){
@@ -157,9 +150,10 @@ public class Client {
 					else if(count == 1){
 						ghestroom.printDisplay(data.getId());
 					}
-					if(data.getId() == null) {
+					if(data.getId() == null){
 						count = 2;
-						//ui.setQuests(data.getQuests());
+						if(data.getBool())
+							ui.setQuests(data.getQuests(), data.getMyColor());
 						setFrame(ui);
 					}
 				}
