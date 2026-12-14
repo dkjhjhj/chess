@@ -7,10 +7,12 @@ import java.awt.event.ActionListener;
 import javax.swing.*;
 
 import ServerClient.Client;
+import UI.start.StartUI;
 
 public class RoomUI extends JPanel{
 	private JButton b_craete, b_enter;
 	private Client client;
+	private JButton b_exit;
 	
 	public RoomUI(Client client) {
 		this.client = client;
@@ -21,7 +23,9 @@ public class RoomUI extends JPanel{
 		add(Box.createVerticalStrut(100));
 		add(craetePanel());
 		add(Box.createVerticalStrut(10));
-		add(enterPanel());//기능 추가
+		add(enterPanel());
+		add(Box.createVerticalStrut(10));
+		add(exitPanel());
 	}
 	public JPanel craetePanel() {
 		JFrame frame = client.getFrame();
@@ -52,6 +56,21 @@ public class RoomUI extends JPanel{
 		b_enter.setFont(new Font(null, Font.PLAIN, 30));
 		enterPanel.add(b_enter);
 		return enterPanel;
+	}
+	public JPanel exitPanel() {
+		JPanel exitPanel = new JPanel();
+		b_exit = new JButton("이전으로");
+		b_exit.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				client.disconnect();
+				client.setFrame(new StartUI(client));
+			}
+		});
+		b_exit.setPreferredSize(new Dimension(300, 70));
+		b_exit.setMaximumSize(new Dimension(300, 70));
+		b_exit.setFont(new Font(null, Font.PLAIN, 30));
+		exitPanel.add(b_exit);
+		return exitPanel;
 	}
 	public static void main(String[] args) {
 		/*RoomUI a = new RoomUI();

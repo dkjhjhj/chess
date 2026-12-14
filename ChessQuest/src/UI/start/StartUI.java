@@ -22,7 +22,7 @@ public class StartUI extends JPanel{
 		add(Box.createVerticalStrut(10));
 		add(startPanel());
 		add(Box.createVerticalStrut(10));
-		add(exitPanel());//기능 추가
+		add(exitPanel());
 	}
 	public JPanel titlePanel() {
 		JPanel titlePanel = new JPanel();

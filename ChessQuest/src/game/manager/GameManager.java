@@ -249,7 +249,7 @@ public class GameManager {
 		
 		finishTurn();
 	}
-	
+
 	/**
 	 * 프로모션 타입을 받고, 폰을 프로모션시킨다.
 	 * 

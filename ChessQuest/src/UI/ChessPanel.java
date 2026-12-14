@@ -12,7 +12,7 @@ import game.manager.GameManager;
 import game.model.*;
 import game.model.Color;
 import game.model.piece.*;
-
+//AI의 도움 받음 - 체스판 생성구조와 체스판 색정보, 체스기물의 문자
 public class ChessPanel extends JPanel {
 	private gameUI ui;
 	private ChessSquare[][] squares = new ChessSquare[GameManager.BOARD_HEIGHT][GameManager.BOARD_WIDTH];
@@ -24,12 +24,13 @@ public class ChessPanel extends JPanel {
 	private static final java.awt.Color DARK     = new java.awt.Color(181, 136, 99);
 	private static final java.awt.Color SELECTED = new java.awt.Color(246, 246, 105);
 	private static final java.awt.Color MOVE     = new java.awt.Color(135, 206, 235);
+	private static final java.awt.Color Check     = new java.awt.Color(255, 165, 0);
 
 	public ChessPanel(gameUI ui) {
 		this.ui = ui;
 		buildGUI();
 	}
-	public void buildGUI() {
+	public void buildGUI() { //체스판 생성
 		setLayout(new GridLayout(GameManager.BOARD_HEIGHT, GameManager.BOARD_WIDTH));
 		for(int row=0;row<GameManager.BOARD_HEIGHT;row++) {
 			for(int col=0;col<GameManager.BOARD_WIDTH;col++) {
@@ -37,7 +38,7 @@ public class ChessPanel extends JPanel {
 				square.addActionListener(new ActionListener() {
 					public void actionPerformed(ActionEvent e) {
 						if(ui.getMyColor() == ui.getGame().getCurrentTurn())
-						handleClick(square.getRow(), square.getCol());
+						handleClick(square.getRow(), square.getCol());//버튼클릭이벤트를 함수로 표현 - AI도움을 받음
 					}
 				});
 				squares[row][col] = square;
@@ -52,7 +53,6 @@ public class ChessPanel extends JPanel {
 		client = ui.getClient();
 		if(selected != null && game.getPossibleMoves(selected).contains(new Position(r, c))) {
 			client.sendMessage(data);
-			//System.out.println(game.getPiece(selected));
 		}
 		selected = game.getSelectPosition();
 		ui.refresh();
@@ -67,7 +67,7 @@ public class ChessPanel extends JPanel {
 		}
 		else {
 			positions = null;
-		}
+		}//체스판 색 결정 - 기본, 기물선택, 이동반경 등
 		for (int row = 0; row < GameManager.BOARD_HEIGHT; row++) {
 			for (int col = 0; col < GameManager.BOARD_WIDTH; col++) {
 				ChessSquare button = squares[row][col];
@@ -91,7 +91,7 @@ public class ChessPanel extends JPanel {
 			}
 		}
 	}
-	private String toSymbol(Piece piece) {
+	private String toSymbol(Piece piece) {//체스기물문자
 		if (piece == null) {
 			return "";
 		}

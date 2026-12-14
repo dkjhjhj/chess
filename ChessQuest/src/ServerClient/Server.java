@@ -36,7 +36,7 @@ public class Server {
 	private ServerSocket serverSocket;
 	private Thread acceptThread = null;
 	private Vector<ClientHandler> users = new Vector<>();
-	private Vector<String> ids;
+	private Vector<String> ids = new Vector<>();;
 	private Vector<ClientInf> clientinf = new Vector<>();
 	
 	public Server(int port) {
@@ -116,7 +116,7 @@ public class Server {
 				cHandler.start();
 			}
 		}catch (SocketException e){
-			printDisplay("서버 소켓 종료" + e.getMessage() + port);
+			printDisplay("서버 소켓 종료");
 		}
 		catch (IOException e){
 			printDisplay("서버 오류> " + e.getMessage());
@@ -166,16 +166,19 @@ public class Server {
 				in = new ObjectInputStream(cs.getInputStream());
 				ChessInf chessInf;
 				while ((chessInf = (ChessInf) in.readObject()) != null) {
-					ids = new Vector<>();
+					//ids = new Vector<>();
 					broadcasting(chessInf);
 				}
-
+				
+				
 			} catch (IOException e){
-				printDisplay("서버 읽기 오류> " + e.getMessage());
+				//printDisplay("서버 읽기 오류> " + e.getMessage());
+				users.remove(this);
+				printDisplay("클라이언트가 연결을 종료했습니다.");
 			}catch (ClassNotFoundException e) {
 			    System.out.println("클래스 찾기 오류> ." + e.getMessage());
 			}
-			/*finally {
+			finally {
 				try {
 					cs.close();
 				} catch (IOException e){
@@ -183,7 +186,7 @@ public class Server {
 					System.err.println("서버 닫기 오류> " + e.getMessage());
 					System.exit(-1);
 				}
-			}*/
+			}
 		}
 
 		
@@ -202,8 +205,8 @@ public class Server {
 			}
 		}
 		private void broadcasting(ChessInf data) {
-			String roomname=null;
 			uid=data.getId();
+			
 			if(data.getFrom() != null&&data.getTo() != null) {
 				for(int i=0;i<users.size();i++) {
 					if(clientinf.get(i).getCode().equals(data.getCode())) {
@@ -216,21 +219,46 @@ public class Server {
 			else if(data.getFrom() == null&&data.getMyColor()!=null){
 				if(data.getId() != null) {
 					clientinf.add(new ClientInf(this ,data.getCode(), data.getRoomname()));
+					System.out.println(clientinf.size());
 				}
 				for(int i=0;i<clientinf.size();i++) {
-					if(clientinf.get(i).getRoomname()!=null) {
-						roomname = clientinf.get(i).getRoomname();
+					for(int j=0;j<clientinf.size();j++) {
+						if(clientinf.get(j).getRoomname()==null&&
+								clientinf.get(i).getCode().equals(clientinf.get(j).getCode())) {
+							clientinf.get(j).setRoomname(clientinf.get(i).getRoomname());
+						}
 					}
 					if(clientinf.get(i).getCode().equals(data.getCode())) {
 						ids.add(clientinf.get(i).getUser().uid);
-						data.setRoomname(roomname);
+						data.setRoomname(clientinf.get(i).getRoomname());
 						data.setIds(ids);
 						users.get(i).sendMessage(data);
 					}
 				}
+				ids.removeAllElements();
 			}
 			else if(data.getPiece()!=null){
 				for(int i=0;i<users.size();i++) {
+					if(clientinf.get(i).getCode().equals(data.getCode())) {
+						users.get(i).sendMessage(data);
+					}
+				}
+			}
+			else if(data.getQuests()!=null){
+				for(int i=0;i<users.size();i++) {
+					if(clientinf.get(i).getCode().equals(data.getCode())) {
+						users.get(i).sendMessage(data);
+					}
+				}
+			}
+			else if(data.getPiece()==null&&data.getTo()==null) {
+				for(int i=0;i<clientinf.size();i++) {
+					if(clientinf.get(i).getUser() == this) {
+						clientinf.remove(i);
+						break;
+					}
+				}
+				for(int i=0;i<clientinf.size();i++) {
 					if(clientinf.get(i).getCode().equals(data.getCode())) {
 						users.get(i).sendMessage(data);
 					}

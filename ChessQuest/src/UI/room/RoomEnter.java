@@ -17,6 +17,7 @@ public class RoomEnter extends JPanel{
 	private JLabel l_user, l_code;
 	private Client client;
 	private ChessInf data;
+	private JButton b_exit;
 	
 	public RoomEnter(Client client) {
 		this.client = client;
@@ -28,6 +29,8 @@ public class RoomEnter extends JPanel{
 		add(textPanel());
 		add(Box.createVerticalStrut(10));
 		add(roomEnterPanel());
+		add(Box.createVerticalStrut(10));
+		add(exitPanel());
 	}
 	public JPanel textPanel() {
 		JPanel textPanel = new JPanel();
@@ -65,6 +68,20 @@ public class RoomEnter extends JPanel{
 		b_roomcraete.setFont(new Font(null, Font.PLAIN, 30));
 		roomEnterPanel.add(b_roomcraete);
 		return roomEnterPanel;
+	}
+	public JPanel exitPanel() {
+		JPanel exitPanel = new JPanel();
+		b_exit = new JButton("이전으로");
+		b_exit.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				client.setFrame(new RoomUI(client));
+			}
+		});
+		b_exit.setPreferredSize(new Dimension(300, 70));
+		b_exit.setMaximumSize(new Dimension(300, 70));
+		b_exit.setFont(new Font(null, Font.PLAIN, 30));
+		exitPanel.add(b_exit);
+		return exitPanel;
 	}
 	public static void main(String[] args) {
 		/*RoomEnter a = new RoomEnter();

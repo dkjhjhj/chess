@@ -43,8 +43,6 @@ public class PromotionUI{
 				else {
 					ui.getGame().promotionPiece(PieceType.KNIGHT);
 				}
-				//ui.refresh();
-				System.out.println(ui.getGame().getPiece(data));
 				client.sendMessage(new ChessInf(ui.getGame().getPiece(data), data, ui.getCode()));
 				frame.dispose();
 			}
