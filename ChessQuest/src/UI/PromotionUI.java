@@ -57,7 +57,8 @@ public class PromotionUI{
 	}
 	public JPanel selectPiece() {
 		JPanel selectPiece = new JPanel();
-		group = new ButtonGroup();
+		group = new ButtonGroup(); //외부도움-라디오버튼, 체크박스
+		//https://velog.io/@jmkim463/swing-JCheckBox-JRadioButton
 		b_Queen = new JRadioButton("퀸");
 		b_Rook = new JRadioButton("룩");
 		b_Bishop = new JRadioButton("비숍");

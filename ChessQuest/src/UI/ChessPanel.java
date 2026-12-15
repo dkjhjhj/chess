@@ -12,7 +12,7 @@ import game.manager.GameManager;
 import game.model.*;
 import game.model.Color;
 import game.model.piece.*;
-//AI의 도움 받음 - 체스판 생성구조와 체스판 색정보, 체스기물의 문자
+//외부도움 - AI의 도움 받음 - 체스판 생성구조와 체스판 색정보, 체스기물의 문자
 public class ChessPanel extends JPanel {
 	private gameUI ui;
 	private ChessSquare[][] squares = new ChessSquare[GameManager.BOARD_HEIGHT][GameManager.BOARD_WIDTH];
@@ -30,7 +30,7 @@ public class ChessPanel extends JPanel {
 		this.ui = ui;
 		buildGUI();
 	}
-	public void buildGUI() { //체스판 생성
+	public void buildGUI() { //외부도운-체스판 생성
 		setLayout(new GridLayout(GameManager.BOARD_HEIGHT, GameManager.BOARD_WIDTH));
 		for(int row=0;row<GameManager.BOARD_HEIGHT;row++) {
 			for(int col=0;col<GameManager.BOARD_WIDTH;col++) {
@@ -67,7 +67,7 @@ public class ChessPanel extends JPanel {
 		}
 		else {
 			positions = null;
-		}//체스판 색 결정 - 기본, 기물선택, 이동반경 등
+		}//외부도움-체스판 색 결정 - 기본, 기물선택, 이동반경 등
 		for (int row = 0; row < GameManager.BOARD_HEIGHT; row++) {
 			for (int col = 0; col < GameManager.BOARD_WIDTH; col++) {
 				ChessSquare button = squares[row][col];
@@ -91,7 +91,7 @@ public class ChessPanel extends JPanel {
 			}
 		}
 	}
-	private String toSymbol(Piece piece) {//체스기물문자
+	private String toSymbol(Piece piece) {//외부도움-체스기물문자
 		if (piece == null) {
 			return "";
 		}

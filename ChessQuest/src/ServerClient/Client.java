@@ -39,27 +39,25 @@ public class Client {
 	private String code;
 	
 	public Client() {
-//		try {//외부도움 - 파일읽기를 소켓없이 읽는방법
-//			BufferedReader filein = new BufferedReader(new InputStreamReader(new FileInputStream("server.txt"),"UTF-8"));
-//			String line;
-//				try {
-//					line = filein.readLine();
-//					serverAddress = line;
-//					line = filein.readLine();
-//					serverPort = Integer.parseInt(line);
-//				} catch (IOException e) {
-//					// TODO Auto-generated catch block
-//					e.printStackTrace();
-//				}
-//		} catch (UnsupportedEncodingException e) {
-//			// TODO Auto-generated catch block
-//			e.printStackTrace();
-//		} catch (FileNotFoundException e) {
-//			// TODO Auto-generated catch block
-//			e.printStackTrace();
-//		}
-		serverAddress = "0.0.0.0";
-		serverPort=7777;
+		try {//외부도움 - 파일읽기를 소켓없이 읽는방법
+			BufferedReader filein = new BufferedReader(new InputStreamReader(new FileInputStream("server.txt"),"UTF-8"));
+			String line;
+				try {
+					line = filein.readLine();
+					serverAddress = line;
+					line = filein.readLine();
+					serverPort = Integer.parseInt(line);
+				} catch (IOException e) {
+					// TODO Auto-generated catch block
+					e.printStackTrace();
+				}
+		} catch (UnsupportedEncodingException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		} catch (FileNotFoundException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
 		frame = new JFrame("기본 화면");
 		frame.add(new UI.start.StartUI(this));
 		frame.setSize(800,600);
