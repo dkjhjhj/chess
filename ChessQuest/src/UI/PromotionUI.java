@@ -43,7 +43,7 @@ public class PromotionUI{
 				else {
 					ui.getGame().promotionPiece(PieceType.KNIGHT);
 				}
-				client.sendMessage(new ChessInf(ui.getGame().getPiece(data), data, ui.getCode()));
+				client.sendMessage(new ChessInf(ui.getGame().getPiece(data), data, ui.getCode(),"기물갱신"));
 				frame.dispose();
 			}
 		});

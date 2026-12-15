@@ -49,7 +49,7 @@ public class ChessPanel extends JPanel {
 	private void handleClick(int r, int c) {
 		GameManager game = ui.getGame();
 		game.handleBoardClick(new Position(r, c));
-		data = new ChessInf(null,selected, new Position(r, c), null, ui.getCode(), null, null);
+		data = new ChessInf(null,selected, new Position(r, c), null, ui.getCode(), null, null,"기물이동");
 		client = ui.getClient();
 		if(selected != null && game.getPossibleMoves(selected).contains(new Position(r, c))) {
 			client.sendMessage(data);
