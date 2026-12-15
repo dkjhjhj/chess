@@ -83,12 +83,5 @@ public class RoomEnter extends JPanel{
 		exitPanel.add(b_exit);
 		return exitPanel;
 	}
-	public static void main(String[] args) {
-		/*RoomEnter a = new RoomEnter();
-		JFrame frame = new JFrame("ChessGUI");
-		frame.add(a);
-		frame.setSize(700, 600);
-		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		frame.setVisible(true);*/
-	}
+
 }

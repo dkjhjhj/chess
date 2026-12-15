@@ -57,7 +57,6 @@ public class GhestRoom extends JPanel{
 		b_roomcraete = new JButton("게임시작");
 		b_roomcraete.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				//퀘스트 공유
 				client.sendMessage(new ChessInf(Color.WHITE,client.getGameUI().getGame().getQuests(Color.WHITE), data.getCode(),true,"퀘스트갱신"));
 				client.sendMessage(new ChessInf(Color.BLACK,client.getGameUI().getGame().getQuests(Color.BLACK), data.getCode(),true,"퀘스트갱신"));
 				client.sendMessage(new ChessInf(data.getMyColor(),null,null,null,
@@ -97,8 +96,5 @@ public class GhestRoom extends JPanel{
 		l_roomname.setText("방 이름 : "+data.getRoomname());
 		this.code = data.getCode();
 	}
-	/*public void setMyTurn(Color color) {
-		this.myturn = color;
-	}*/
 
 }

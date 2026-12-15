@@ -69,12 +69,8 @@ public class RoomCreate extends JPanel{
 		b_roomcraete = new JButton("생성하기");
 		b_roomcraete.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				//ghestroom = new GhestRoom(client);
 				data = new ChessInf(Color.WHITE,null,null,t_user.getText(),t_code.getText(),t_roomname.getText(),null,"방생성");
 				client.sendMessage(data);
-				//client.setGhestRoom(ghestroom);
-				//client.setFrame(ghestroom);
-				//System.out.println(t_code.getText());
 			}
 		});
 		b_roomcraete.setPreferredSize(new Dimension(300, 70));
@@ -97,12 +93,5 @@ public class RoomCreate extends JPanel{
 		exitPanel.add(b_exit);
 		return exitPanel;
 	}
-	public static void main(String[] args) {
-		/*RoomCreate a = new RoomCreate();
-		JFrame frame = new JFrame("ChessGUI");
-		frame.add(a);
-		frame.setSize(700, 600);
-		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		frame.setVisible(true);*/
-	}
+
 }
