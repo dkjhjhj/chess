@@ -59,7 +59,7 @@ public class RoomEnter extends JPanel{
 		b_roomcraete = new JButton("입장하기");
 		b_roomcraete.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				data = new ChessInf(Color.BLACK,null,null,t_user.getText(),t_code.getText(),null,null);
+				data = new ChessInf(Color.BLACK,null,null,t_user.getText(),t_code.getText(),null,null,"방생성");
 				client.sendMessage(data);
 			}
 		});

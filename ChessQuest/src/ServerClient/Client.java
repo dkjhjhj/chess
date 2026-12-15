@@ -17,16 +17,6 @@ import game.model.piece.Pawn;
 import game.model.piece.PieceType;
 
 import java.io.*;
-import java.io.BufferedOutputStream;
-import java.io.BufferedReader;
-import java.io.BufferedWriter;
-import java.io.DataOutputStream;
-import java.io.IOException;
-import java.io.InputStreamReader;
-import java.io.OutputStream;
-import java.io.OutputStreamWriter;
-import java.io.Reader;
-import java.io.Writer;
 import java.net.InetAddress;
 import java.net.Socket;
 import java.net.UnknownHostException;
@@ -48,11 +38,28 @@ public class Client {
 	private Color myColor;
 	private String code;
 	
-	
-	public Client(String serverAddress, int serverPort) {
-		this.serverAddress = serverAddress;
-		this.serverPort = serverPort;
-		
+	public Client() {
+//		try {//외부도움 - 파일읽기를 소켓없이 읽는방법
+//			BufferedReader filein = new BufferedReader(new InputStreamReader(new FileInputStream("server.txt"),"UTF-8"));
+//			String line;
+//				try {
+//					line = filein.readLine();
+//					serverAddress = line;
+//					line = filein.readLine();
+//					serverPort = Integer.parseInt(line);
+//				} catch (IOException e) {
+//					// TODO Auto-generated catch block
+//					e.printStackTrace();
+//				}
+//		} catch (UnsupportedEncodingException e) {
+//			// TODO Auto-generated catch block
+//			e.printStackTrace();
+//		} catch (FileNotFoundException e) {
+//			// TODO Auto-generated catch block
+//			e.printStackTrace();
+//		}
+		serverAddress = "0.0.0.0";
+		serverPort=7777;
 		frame = new JFrame("기본 화면");
 		frame.add(new UI.start.StartUI(this));
 		frame.setSize(800,600);
@@ -189,6 +196,6 @@ public class Client {
 	public static void main(String[] args) {
 		String serverAddress = "0.0.0.0";
 		int serverPort = 7777;
-		Client a = new Client(serverAddress, serverPort);
+		Client a = new Client();
 	}
 }

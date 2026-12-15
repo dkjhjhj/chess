@@ -13,6 +13,8 @@ import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -20,6 +22,7 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.OutputStreamWriter;
 import java.io.Reader;
+import java.io.UnsupportedEncodingException;
 import java.io.Writer;
 import java.net.ServerSocket;
 import java.net.Socket;
@@ -39,8 +42,26 @@ public class Server {
 	private Vector<String> ids = new Vector<>();;
 	private Vector<ClientInf> clientinf = new Vector<>();
 	
-	public Server(int port) {
-		this.port = port;
+	public Server() {
+//		try {//외부도움 - 파일읽기를 소켓없이 읽는방법
+//			BufferedReader filein = new BufferedReader(new InputStreamReader(new FileInputStream("server.txt"),"UTF-8"));
+//			String line;
+//				try {
+//					line = filein.readLine();
+//					line = filein.readLine();
+//					port = Integer.parseInt(line);
+//				} catch (IOException e) {
+//					// TODO Auto-generated catch block
+//					e.printStackTrace();
+//				}
+//		} catch (UnsupportedEncodingException e) {
+//			// TODO Auto-generated catch block
+//			e.printStackTrace();
+//		} catch (FileNotFoundException e) {
+//			// TODO Auto-generated catch block
+//			e.printStackTrace();
+//		}
+		port = 7777;
 		frame = new JFrame("Multi Chat Server");
 		buildGUI();
 		frame.setSize(500,500);
@@ -207,7 +228,7 @@ public class Server {
 		private void broadcasting(ChessInf data) {
 			uid=data.getId();
 			
-			if(data.getFrom() != null&&data.getTo() != null) {
+			if(data.getStatus().equals("기물이동")) {
 				for(int i=0;i<users.size();i++) {
 					if(clientinf.get(i).getCode().equals(data.getCode())) {
 						printDisplay("(" + data.getFrom().getRow() + ", " + data.getFrom().getCol()+") "
@@ -216,7 +237,7 @@ public class Server {
 					}
 				}
 			}
-			else if(data.getMyColor()!=null){
+			else if(data.getStatus().equals("방생성")){
 				if(data.getId() != null) {
 					clientinf.add(new ClientInf(this ,data.getCode(), data.getRoomname()));
 				}
@@ -241,21 +262,14 @@ public class Server {
 				}
 				ids.removeAllElements();
 			}
-			else if(data.getPiece()!=null){
+			else if(data.getStatus().equals("게임시작")||data.getStatus().equals("기물갱신")||data.getStatus().equals("퀘스트")){
 				for(int i=0;i<users.size();i++) {
 					if(clientinf.get(i).getCode().equals(data.getCode())) {
 						users.get(i).sendMessage(data);
 					}
 				}
 			}
-			else if(data.getQuests()!=null){
-				for(int i=0;i<users.size();i++) {
-					if(clientinf.get(i).getCode().equals(data.getCode())) {
-						users.get(i).sendMessage(data);
-					}
-				}
-			}
-			else if(data.getPiece()==null&&data.getTo()==null) {
+			else if(data.getStatus().equals("방나가기")) {
 				for(int i=0;i<clientinf.size();i++) {
 					if(clientinf.get(i).getUser() == this) {
 						clientinf.remove(i);
@@ -278,6 +292,6 @@ public class Server {
 	
 	public static void main(String[] args) {
 		int serverPort = 7777;
-		Server a = new Server(serverPort);
+		Server a = new Server();
 	}
 }

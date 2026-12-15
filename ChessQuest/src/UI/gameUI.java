@@ -72,7 +72,6 @@ public class gameUI extends JPanel{
 	public void setQuests(List<Quest> quests, Color color) {
 		this.quests=quests;
 		game.setQuests(quests, color);
-		System.out.println("10" + client.getMyColor());
 		refresh();
 	}
 	public List<Quest> getQuests(){
