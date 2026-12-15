@@ -9,6 +9,7 @@ import game.model.piece.King;
 import game.model.piece.Piece;
 import game.model.piece.Rook;
 
+// AI의 도움을 받았습니다.
 public class Castling {
 	public int getAvailableDirections(Board board, Piece piece) {
 		if(!(piece instanceof King)) {
