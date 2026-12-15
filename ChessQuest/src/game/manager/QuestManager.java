@@ -57,9 +57,7 @@ public class QuestManager {
 		int score = 0;
 		
 		for(Quest quest : quests) {
-			quest.update(event);
-			
-			if(quest.isCompleted()) {
+			if(quest.update(event)) {
 				score += quest.getScore();
 			}
 		}

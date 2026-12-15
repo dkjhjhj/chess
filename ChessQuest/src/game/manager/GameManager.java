@@ -89,10 +89,6 @@ public class GameManager {
 	}
 	
 	private void changeTurn() {
-		if(currentTurn == Color.BOTH) {
-			return;
-		}
-		
 		currentTurn = (currentTurn == Color.WHITE) ? Color.BLACK : Color.WHITE;
 	}
 	
