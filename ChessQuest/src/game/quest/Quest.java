@@ -29,10 +29,16 @@ public abstract class Quest  implements Serializable {
 	
 	protected abstract boolean isTarget(QuestEvent event);
 	
-	public void update(QuestEvent event) {
+	public boolean update(QuestEvent event) {
 		if(!isCompleted() && isTarget(event)) {
 			progress++;
+			
+			if(isCompleted()) {
+				return true;
+			}
 		}
+		
+		return false;
 	}
 	
 	public void undoUpdate(QuestEvent event) {
